@@ -6,7 +6,7 @@ Funciona en el navegador, sin instalar nada. Pensado para ordenador con ratón o
 
 ## Jugar en línea
 
-Partida libre → **Jugar en línea** → **Crear una sala** → **Copiar enlace**. De dos a cuatro personas; los sitios libres los lleva la máquina.
+**En línea** → **Crear una sala** → **Copiar enlace**. De dos a cuatro personas; los sitios libres los lleva la máquina.
 
 - Quien pierda la conexión tiene un minuto para volver con el mismo enlace, incluso si ha recargado la página. Después la máquina ocupa su sitio.
 - Si se van todos a la vez, la partida se pierde. Publicar una versión nueva también corta las partidas que estén en marcha.

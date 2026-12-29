@@ -6,9 +6,9 @@ with sync_playwright() as p:
     b=p.chromium.launch();er=[]
     def nueva(n):
         c=b.new_context(viewport={'width':1280,'height':800});pg=c.new_page();pg.on('pageerror',lambda e:er.append(n+': '+str(e)));pg.on('dialog',lambda d:d.accept());return pg
-    a=nueva('A');a.goto(U);a.wait_for_selector('#abre',state='detached',timeout=60000);a.click('#t-esc');a.wait_for_timeout(300);a.screenshot(path='arte/m_red_menu.png');a.click('#b-online');a.wait_for_timeout(600);a.fill("#sala input[placeholder='Tu nombre']",'Javier');a.screenshot(path='arte/m_red_0.png');a.click("#sala button:text('Crear una sala')");a.wait_for_selector('.pzs')
+    a=nueva('A');a.goto(U);a.wait_for_selector('#abre',state='detached',timeout=60000);a.wait_for_timeout(300);a.screenshot(path='arte/m_red_menu.png');a.click('#t-lin');a.wait_for_timeout(600);a.fill("#linea input[placeholder='Tu nombre']",'Javier');a.screenshot(path='arte/m_red_0.png');a.click("#linea button:text('Crear una sala')");a.wait_for_selector('.pzs')
     url=a.evaluate("location.href");print('enlace',url)
-    c=nueva('B');c.goto(url);c.wait_for_selector("#sala input[placeholder='Tu nombre']",timeout=60000);c.wait_for_timeout(800);c.fill("#sala input[placeholder='Tu nombre']",'<b>Ana</b>');c.click("#sala button:text-is('Entrar')");c.wait_for_selector('.pzs')
+    c=nueva('B');c.goto(url);c.wait_for_selector("#linea input[placeholder='Tu nombre']",timeout=60000);c.wait_for_timeout(800);c.fill("#linea input[placeholder='Tu nombre']",'<b>Ana</b>');c.click("#linea button:text-is('Entrar')");c.wait_for_selector('.pzs')
     print('mismo reino: empezar bloqueado',a.is_disabled("#sala button:text('Empezar')"));c.select_option("select[aria-label='Tu reino']",'nazaries');a.wait_for_timeout(300)
     s=a.locator('.cfs select');s.nth(0).select_option('4');a.wait_for_timeout(300);a.locator('.cfs select').nth(3).select_option('2v2');a.wait_for_timeout(300);c.locator("button:text('Ponerme aquí')").first.click();a.wait_for_timeout(400);a.screenshot(path='arte/m_red_sala.png');c.screenshot(path='arte/m_red_salab.png');print(a.inner_text('.pzs').replace('\n',' | '))
     a.click("#sala button:text('Empezar')")
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     a.screenshot(path='arte/m_red_juego.png');a.click('#b-pausa');c.wait_for_timeout(900);t=c.evaluate("RQ.G.sim.t");c.wait_for_timeout(1200);print('pausa para los dos',t==c.evaluate("RQ.G.sim.t"),c.inner_text('#red'));c.screenshot(path='arte/m_red_pausa.png');c.click('#b-pausa');c.wait_for_timeout(600)
     c.keyboard.press('l');c.wait_for_timeout(300);print('aliados de B:',c.inner_text('#aliados').replace('\n',' ')[:90])
     # B recarga la página a mitad: tiene que volver a la misma partida
-    c.reload();c.wait_for_selector('#abre',state='detached',timeout=60000);c.wait_for_timeout(1200);a.wait_for_timeout(300);print('A ve:',a.inner_text('#red'));c.click("#sala button:text-is('Entrar')");c.wait_for_function("RQ.G.sim&&RQ.RED.activa&&RQ.RED.rec-RQ.RED.n<4&&RQ.G.sim.tick>100",timeout=120000);iguales('tras recargar B')
+    c.reload();c.wait_for_selector('#abre',state='detached',timeout=60000);c.wait_for_timeout(1200);a.wait_for_timeout(300);print('A ve:',a.inner_text('#red'));c.click("#linea button:text-is('Entrar')");c.wait_for_function("RQ.G.sim&&RQ.RED.activa&&RQ.RED.rec-RQ.RED.n<4&&RQ.G.sim.tick>100",timeout=120000);iguales('tras recargar B')
     # B se va: la máquina sigue por él
     c.click('#b-mas');c.click('#b-salir');a.wait_for_timeout(1500);print('B sale; máquinas en A:',a.evaluate("RQ.G.ia.L.map(q=>q.p).join()"),'|',a.inner_text('#avisos').replace('\n',' | ')[-90:]);t=a.evaluate("RQ.G.sim.t");a.wait_for_timeout(1500);print('la partida sigue',a.evaluate("RQ.G.sim.t")>t)
     a.evaluate("RQ.RED.dentro=true;RQ.G.sim.acaba(0,'conquista');RQ.RED.dentro=false");a.wait_for_timeout(1200);a.screenshot(path='arte/m_red_fin.png');a.click("#final button:text('Volver a la sala')");a.wait_for_selector('.pzs');print('de vuelta en la sala:',a.inner_text('.pzs').replace('\n',' | ')[:80]);print('errores',er);b.close()

@@ -231,3 +231,10 @@ Lo usan los diez capítulos. Las piezas comunes están en `src/v2.js` (`RQ.V2`):
 - **Desvíos**: cada 25 turnos se manda una huella de la partida y el servidor las compara. `red_bot.js` con `CINTA=archivo` graba las órdenes y `red_cinta.js` las repite en cualquier motor.
 - **Cortes**: el servidor guarda el diario de órdenes; quien vuelve lo repite entero. Tras 60 s ausente, `_ia` pone a la máquina.
 - **Pendiente**: chat, elegir color, guardar partidas en red, tamaño del mapa y villas en la sala.
+
+## Menú principal (29 de diciembre)
+
+- **Tres pestañas**: Campañas, Partida libre y En línea (`modoMenu`). La sala de espera se abre encima, para que nadie empiece otra partida mientras aguarda.
+- **Pie** (`pieMenu`): una sola acción dorada por pestaña; la dificultad, único control con caja; las consultas, como texto a la derecha. En «En línea» no sale la dificultad: se elige en la sala.
+- **Lema**: fechas de las campañas que hay (Toledo 1085, Sevilla 1248). Si se añade Granada, hay que cambiarlo.
+- **Prueba**: `menu_ui.py`.
