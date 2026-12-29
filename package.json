@@ -1,0 +1,7 @@
+{
+  "name": "frontera",
+  "private": true,
+  "description": "Estrategia en tiempo real ambientada en la Reconquista",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}

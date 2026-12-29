@@ -1,0 +1,2 @@
+for(const f of ['mates','lore','data','sim','ai'])require('../src/'+f+'.js');
+for(const n of ['facil','normal','dificil'])for(const k of [5,9]){const s=new RQ.Sim({semilla:k});const a=new RQ.IA(s,1,n);let r=[];while(!s.fin&&s.t<3000){a.paso();s.paso();for(const e of s.ev){if(e.t==='decision')r.push('V'+(s.t/60).toFixed(1));if(e.t==='ataque'&&e.p===0&&!r.some(x=>x[0]==='A'))r.push('A'+(s.t/60).toFixed(1));}s.ev.length=0;}console.log(n,k,r.join(' '),'fin',s.fin&&s.fin.m,(s.t/60).toFixed(1));}

@@ -1,0 +1,8 @@
+dist/
+node_modules/
+.wrangler/
+__pycache__/
+arte/m_*.png
+.DS_Store
+.dev.vars
+.env

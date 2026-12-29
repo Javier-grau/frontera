@@ -1,0 +1,6 @@
+// La partida cargada debe seguir EXACTAMENTE igual que la original
+for(const f of ['mates','lore','data','sim','v2','ai','campana','guardar'])require('../src/'+f+'.js');
+const huella=s=>JSON.stringify([s.t,s.rng.estado(),s.fin,s.jug.map(j=>[j.res,j.palabra,j.pob,j.heg,j.epoca,[...j.tec],j.est]),s.uds.map(u=>[u.id,u.x,u.y,u.hp,u.est,u.cant]),s.eds.map(e=>[e.id,e.hp,e.obra,e.cola.length]),s.villas.map(v=>[v.p,v.estado,v.hp]),s.nodos.length]);
+let mal=0;for(const k of[3,8,21])for(const min of[1,5,9,13]){const s=new RQ.Sim({semilla:k}),A=[new RQ.IA(s,0,'normal'),new RQ.IA(s,1,'dificil')];const paso=(s,A)=>{for(const a of A)a.paso();s.paso();s.ev.length=0;};while(s.t<60*min&&!s.fin)paso(s,A);if(s.fin)continue;
+ const o={a:RQ.serializa(s,A[0]),b:RQ.serializa(s,A[1])},t=JSON.stringify(o),q=JSON.parse(t);const x=RQ.restaura(q.a),b=RQ.restaura(q.b).ia;b.s=x.sim;b.j=x.sim.jug[1];const B=[x.ia,b];let ok=huella(s)===huella(x.sim),n=0;for(;n<20*240&&ok&&!s.fin;n++){paso(s,A);paso(x.sim,B);if(n%20===0)ok=huella(s)===huella(x.sim);}if(!ok)mal++;console.log('semilla',k,'min',min,ok?'idéntica':'DIVERGE en '+(n/20).toFixed(1)+' s',(t.length/2048|0)+' KB');}
+console.log(mal?'FALLOS '+mal:'todo idéntico');

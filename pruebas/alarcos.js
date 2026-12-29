@@ -1,0 +1,12 @@
+// node pruebas/alarcos.js yo nivel modo(ia|pasivo) n det ; E=nº de opción en «esperar»
+for(const f of ['mates','lore','data','sim','v2','ai','campana','sagrajas','cuenca','alarcos','guardar'])require('../src/'+f+'.js');
+const [,,yo='0',niv='normal',modo='ia',n='4',det]=process.argv,E=RQ.ESC.alarcos,EL={esperar:+(process.env.E||0),tornafuye:+(process.env.T||0),castillo:+(process.env.C||0),huida:+(process.env.H||0),consejo:+(process.env.S||0)};
+if(process.env.MAPA){const s=new RQ.Sim({semilla:1,esc:'alarcos',yo:+yo}),ch=['.',',','_','=','~','v','#'];for(let y=0;y<72;y++){let l='';for(let x=0;x<72;x++){const o=s.ents.get(s.ocup[y*72+x]);l+=o?(o.k==='n'?({encina:'t',pino:'t',oro:'O',piedra:'P',olivo:'o',oveja:'s',risco:'^'})[o.tipo]:o.k==='v'?'V':o.obra<1?'x':({alcazar:'A',casa:'c',muralla:'m',puerta:'G',torre:'T'})[o.slot]||'B'):ch[s.ter[y*72+x]];}console.log(l);}}
+const cal=RQ.V2.cal,Q={};for(let k=1;k<=+n;k++){const s=new RQ.Sim({semilla:k*13,esc:'alarcos',yo:+yo}),riv=E.rival(s,+yo,niv),bot=modo==='pasivo'?{paso(){}}:new RQ.IA(s,+yo,'normal');bot.n&&(s.jug[+yo].mult=1);const dl=[];
+ while(!s.fin&&s.t<3400){const e=s.esc;riv.paso();if(!e.huida)bot.paso();else if(s.tick%100===0)s.orden(0,s.uds.filter(u=>u.p===0&&u.slot!=='aldeano').map(u=>u.id),{t:'mover',x:5,y:4});
+  if(modo!=='pasivo'&&s.tick%60===0&&!e.huida){const h=s.ents.get(e['h'+yo]);if(h)s.orden(+yo,[h.id],{t:'mover',x:+yo?55:20,y:+yo?54:23.5});}
+  if(modo!=='pasivo'&&+yo===1&&e.batalla&&s.tick%80===0){const L=s.uds.filter(u=>u.p===1&&u.hp>0&&u.slot!=='aldeano'&&!u.o&&u.id!==e.h1);for(const u of L){const v=s.busca(u,16);if(v)s.orden(1,[u.id],{t:'atacar',id:v.id});}}
+  s.paso();if(e.dlg){const d=e.dlg;let i=EL[d]||0;if(process.env.AZAR)i=(k*7+d.length*3+d.charCodeAt(0))%3;if(!E.resuelve(s,d,i))for(let i=0;i<3;i++)if(E.resuelve(s,d,i))break;dl.push(d+(s.t/60).toFixed(1));}s.ev.length=0;
+  if(det&&s.tick%(20*+det)===0)console.log((s.t/60).toFixed(1),'lin',e.linea|0,'hue',e.hueste|0,'conc',e.conc|0,'f',e.fase,'c',e.carga,'tr',[0,1].map(p=>s.uds.filter(u=>u.p===p&&u.slot!=='aldeano').length)+'','vil',s.villas.map(v=>v.p)+'');}
+ const f=s.fin||{p:-1,m:'?'};Q[f.m]=(Q[f.m]||0)+1;console.log(k,(s.t/60).toFixed(1),'bat',((s.esc.batalla||0)/60).toFixed(1),f.p,f.m,'lin',s.esc.linea|0,'hue',s.esc.hueste|0,'salvos',s.esc.salvos,'base',s.esc.base+'','bajas',s.jug.map(j=>j.est.perdidas)+'',det?dl.join(' '):'');}
+console.log(yo,niv,modo,'E'+EL.esperar,JSON.stringify(Q));

@@ -1,0 +1,1 @@
+for e in real plomo codice; do for f in lancero_c caballero_c lancero_a jinete_a arquero_a rey_c; do g=-40; case $f in *_a) g=-140;; esac; python3 /home/claude/reconquista/arte/figuras/modelo.py /tmp/fig/${e}_$f.png $e $f $g 512 >/tmp/fig/log_$e$f 2>&1 || tail -3 /tmp/fig/log_$e$f; done; done
