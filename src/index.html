@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Frontera</title>
+<title>Frontera</title><link rel="icon" type="image/png" href="data:image/png;base64,{{ICONO}}">
 <style>
 @font-face{font-family:Almendra;font-weight:400;src:url(data:font/woff2;base64,{{F400}}) format('woff2')}
 @font-face{font-family:Almendra;font-weight:700;src:url(data:font/woff2;base64,{{F700}}) format('woff2')}
@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #menu::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#0b0b15cc,#0b0b15b8 30%,#0b0b15ee 72%)}
 #menu .m{position:relative;min-height:100%;width:min(1420px,100%);margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,1.9vh,20px);padding:18px clamp(20px,4vw,56px) 16px}
 #menu .cab{display:flex;align-items:flex-end;gap:14px 40px;flex-wrap:wrap}
-#menu h1{font:700 clamp(52px,min(6.6vw,11vh),104px)/.86 var(--serif);color:#f6e3b4;letter-spacing:-.01em;text-shadow:0 3px 26px #000a}#menu .ajed{width:100%;height:12px;margin-top:12px;background:repeating-conic-gradient(#d6a23a 0 25%,transparent 0 50%) 0 0/12px 12px}#menu .lema{font:400 18px/1.35 var(--serif);color:#e9dcc0;max-width:46ch;flex:1 1 300px;padding-bottom:2px}
+#menu h1 img{display:block;width:clamp(270px,min(29vw,51vh),470px);height:auto;margin:0 0 -4px -13px;filter:drop-shadow(0 3px 18px #000c)}#menu h1{margin:0;font:700 clamp(52px,min(6.6vw,11vh),104px)/.86 var(--serif);color:#f6e3b4;letter-spacing:-.01em;text-shadow:0 3px 26px #000a}#menu .ajed{width:100%;height:12px;margin-top:12px;background:repeating-conic-gradient(#d6a23a 0 25%,transparent 0 50%) 0 0/12px 12px}#menu .lema{font:400 18px/1.35 var(--serif);color:#e9dcc0;max-width:46ch;flex:1 1 300px;padding-bottom:2px}
 #menu .tabs{border:0;gap:22px;margin-left:auto}
 .cuales{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px)}.cuales button{position:relative;text-align:left;background:#15111be8;display:flex;flex-direction:column;transition:transform .18s,filter .18s;filter:brightness(.72) saturate(.85)}.cuales button:hover{filter:none}.cuales button.on{filter:none;outline:3px solid #d6a23a;outline-offset:0}
 .cuales img{display:block;width:100%;aspect-ratio:952/688;max-height:44vh;object-fit:cover;object-position:50% 10%}
@@ -105,7 +105,7 @@ table.fin{border-collapse:collapse;margin:14px 0;min-width:60%}table.fin td,tabl
  <button id="ocio" class="caja"></button><div id="mini" class="caja"><canvas width="488" height="244"></canvas></div>
  <div id="pista" class="caja"></div>
 </div>
-<div id="menu"><div class="m"><div class="cab"><div><h1>Frontera</h1><div class="ajed"></div></div><p class="lema">De Toledo (1085) a Sevilla (1248). Elige bando y decide cuándo luchar y cuándo pactar.</p><div class="tabs"><button id="t-camp" class="on">Campañas</button><button id="t-esc">Partida libre</button><button id="t-lin">En línea</button></div></div>
+<div id="menu"><div class="m"><div class="cab"><div><h1><img src="data:image/webp;base64,{{TITULO}}" alt="Frontera" width="1100" height="240"></h1></div><p class="lema">De Toledo (1085) a Sevilla (1248). Elige bando y decide cuándo luchar y cuándo pactar.</p><div class="tabs"><button id="t-camp" class="on">Campañas</button><button id="t-esc">Partida libre</button><button id="t-lin">En línea</button></div></div>
  <div id="campana"></div><div id="bandos"></div><div id="linea"></div>
  <div class="pie"><button class="bot" id="b-jugar">Empezar partida</button><button class="bot" id="b-cont"></button><div class="dif" id="dif"><span class="et" id="et-dif">Dificultad</span><div class="seg" id="nivel" role="group" aria-labelledby="et-dif"><button data-n="facil">Fácil</button><button data-n="normal" class="on">Normal</button><button data-n="dificil">Difícil</button></div></div><div class="consulta"><button id="b-cron">Enciclopedia</button><button id="b-carg">Partidas guardadas</button><button id="b-como">Cómo se juega</button><button id="b-pant2" title="Pantalla completa" aria-label="Pantalla completa"></button></div><div id="capsula"></div></div></div></div>
 <div class="velo" id="sala" style="z-index:43"></div><div id="red" role="status"></div><div class="velo" id="decision"></div><div class="velo" id="mision" style="z-index:31"></div><div class="velo" id="ayuda" style="z-index:45"></div><div class="velo" id="partidas" style="z-index:46"></div><div class="velo" id="capitulo" style="z-index:44"></div><div class="velo" id="cronica" style="z-index:47"></div><div class="velo" id="final"></div><div class="velo" id="carga" style="background:var(--tinta)"></div>

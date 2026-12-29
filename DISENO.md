@@ -237,4 +237,5 @@ Lo usan los diez capítulos. Las piezas comunes están en `src/v2.js` (`RQ.V2`):
 - **Tres pestañas**: Campañas, Partida libre y En línea (`modoMenu`). La sala de espera se abre encima, para que nadie empiece otra partida mientras aguarda.
 - **Pie** (`pieMenu`): una sola acción dorada por pestaña; la dificultad, único control con caja; las consultas, como texto a la derecha. En «En línea» no sale la dificultad: se elige en la sala.
 - **Lema**: fechas de las campañas que hay (Toledo 1085, Sevilla 1248). Si se añade Granada, hay que cambiarlo.
+- **Título**: imagen `titulo.webp` (y `emblema.webp`, `icono.png`), preparados con `arte/titulo.py` a partir de las ilustraciones de Javier.
 - **Prueba**: `menu_ui.py`.
