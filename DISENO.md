@@ -239,3 +239,10 @@ Lo usan los diez capítulos. Las piezas comunes están en `src/v2.js` (`RQ.V2`):
 - **Lema**: fechas de las campañas que hay (Toledo 1085, Sevilla 1248). Si se añade Granada, hay que cambiarlo.
 - **Título**: imagen `titulo.webp` (y `emblema.webp`, `icono.png`), preparados con `arte/titulo.py` a partir de las ilustraciones de Javier.
 - **Prueba**: `menu_ui.py`.
+
+## Quién es quién (30 de diciembre)
+
+- **Leyenda** `#reinos`, encima del minimapa: color, nombre y relación (tú, aliado, rival). Un clic lleva a su alcázar si ya se ha visto.
+- **En el mapa**: rótulo en cada alcázar ajeno (se oculta con N) y nombre al pasar el ratón por tropa o edificios (`quienHay`).
+- **Regla**: en la partida libre el color es siempre `colP(p)`, nunca el del bando cultural, y el nombre corto es `REIN(p)`.
+- **Ayuda**: `textoAyuda()` enseña solo el modo en que se está; desde el menú, los dos.
