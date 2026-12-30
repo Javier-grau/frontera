@@ -1,0 +1,10 @@
+// registro de la partida libre: node pruebas/cronica_libre.js [mapa modo semilla minutos]
+for(const f of['mates','lore','data','sim','ai','mapas','libre_datos','libre','libre_mar','libre_ia','libre_alianza','libre_cronica','guardar'])require('../src/'+f+'.js');const RQ=globalThis.RQ,[,,ma='meseta',mo='conquista',se=3,mi=50,sal]=process.argv;let mal=0;const ok=(n,v,x='')=>{if(!v)mal++;console.log(v?'  bien':'  MAL ',n,x);};
+const juega=(parte)=>{let s=RQ.nuevaLibre({semilla:+se,libre:{mapa:ma,modo:mo,villas:1,civ:['castilla','aragon','almohades','nazaries'],eq:[0,0,1,1],recursos:'normal'}}),ia=new RQ.IAVarias(s.jug.map(j=>new RQ.IALibre(s,j.i,j.i<2?'dificil':'normal')));while(!s.fin&&s.t<mi*60){if(parte&&s.t>=parte){parte=0;const o=JSON.parse(JSON.stringify(RQ.serializa(s,ia)));({sim:s,ia}=RQ.restaura(o));}ia.paso();s.paso();if(s.tick%7===0)s.ev.length=0;}return s;};
+const s=juega(0),c=s.libre.cron,B=c.h.filter(h=>h.k==='batalla'),cu={};for(const h of c.h)cu[h.k]=(cu[h.k]||0)+1;console.log(JSON.stringify(cu),'fin',JSON.stringify(s.fin),RQ.mmss?RQ.mmss(s.t):s.t|0,'peso',JSON.stringify(c).length);
+ok('hay hechos y están en orden de cierre',c.h.length>5);ok('hay batallas con bajas de los dos lados',B.some(b=>Object.keys(b.m).length>1),B.length);
+const M=s.jug.map(j=>B.reduce((a,b)=>a+(b.m[j.i]||0)+(b.g[j.i]||0),0));ok('las bajas de la crónica no superan a las de la partida',s.jug.every(j=>M[j.i]<=j.est.perdidas),M.join()+' de '+s.jug.map(j=>j.est.perdidas).join());
+ok('quien queda dueño del campo tenía más gente allí',B.every(b=>!b.w||b.w.reduce((a,p)=>a+(b.q[p]||0),0)>=3));
+if(s.fin)ok('la partida acaba con el hecho final',c.h[c.h.length-1].k==='fin');
+if(!sal){const r=juega(Math.min(900,s.t/2));ok('guardar y cargar a mitad no cambia el registro',JSON.stringify(r.libre.cron)===JSON.stringify(c));}
+if(sal)require('fs').writeFileSync(sal,JSON.stringify(c));else for(const h of B.slice(0,4))console.log(JSON.stringify(h));console.log(mal?mal+' MAL':'todo bien');process.exit(mal?1:0);

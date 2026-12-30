@@ -3,7 +3,7 @@
  web/                lo mismo en dos archivos, para publicarlo (las imágenes aparte: Cloudflare admite 25 MiB por archivo)"""
 import re,pathlib,base64,hashlib,shutil
 r=pathlib.Path(__file__).parent;R=r/'src/recursos'
-ORDEN=['mates','lore','data','sim','v2','ai','libre_datos','libre','libre_mar','libre_ia','libre_alianza','campana','sagrajas','cuenca','alarcos','navas','mallorca','borriana','puig','valencia','biar','fer','baeza','cordoba','jaen','sevilla','mapas','cronica','guardar','art','enciclopedia','libre_textos','sagrajas_textos','cuenca_textos','alarcos_textos','navas_textos','mallorca_textos','borriana_textos','puig_textos','valencia_textos','biar_textos','mision','baeza_textos','cordoba_textos','jaen_textos','sevilla_textos','sonido','red','ui']
+ORDEN=['mates','lore','data','sim','v2','ai','libre_datos','libre','libre_mar','libre_ia','libre_alianza','libre_cronica','campana','sagrajas','cuenca','alarcos','navas','mallorca','borriana','puig','valencia','biar','fer','baeza','cordoba','jaen','sevilla','mapas','cronica','guardar','art','enciclopedia','libre_textos','libre_cronica_textos','libre_cronica_catala','sagrajas_textos','cuenca_textos','alarcos_textos','navas_textos','mallorca_textos','borriana_textos','puig_textos','valencia_textos','biar_textos','mision','baeza_textos','cordoba_textos','jaen_textos','sevilla_textos','sonido','libre_cronica_libro','red','ui']
 b64=lambda f:base64.b64encode((R/f).read_bytes()).decode()
 rec='globalThis.RQ=globalThis.RQ||{};RQ.MUESTRAS='+(R/'muestras.json').read_text()+';RQ.REYES=['+','.join(f'"data:image/webp;base64,{b64(f"reyes_{n}.webp")}"' for n in(1,2,3,4,5))+'];RQ.FIGURAS='+(R/'figuras.json').read_text()+';'
 cod=[(r/f'src/{f}.js').read_text().replace('</script','<\\/script') for f in ORDEN]

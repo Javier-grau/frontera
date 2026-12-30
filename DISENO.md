@@ -246,3 +246,11 @@ Lo usan los diez capítulos. Las piezas comunes están en `src/v2.js` (`RQ.V2`):
 - **En el mapa**: rótulo en cada alcázar ajeno (se oculta con N) y nombre al pasar el ratón por tropa o edificios (`quienHay`).
 - **Regla**: en la partida libre el color es siempre `colP(p)`, nunca el del bando cultural, y el nombre corto es `REIN(p)`.
 - **Ayuda**: `textoAyuda()` enseña solo el modo en que se está; desde el menú, los dos.
+
+## Crónica de la partida libre (30 de diciembre)
+
+- **Registro** (`libre_cronica.js`, `libre.cron`): solo hechos y solo desde la simulación, así que en línea todos guardan lo mismo y se conserva al guardar. `h` son los hechos, `ac` los combates abiertos. Un combate se cierra tras 28 s sin bajas; queda dueño del campo el bando con al menos 3 soldados y vez y media los del otro. Sirve también para objetivos y diplomacia.
+- **Cronista** (`libre_cronica_textos.js`, `RQ.CRONICA.narra(s,yo)`): prosa con plantillas, sin conexión. Cuatro voces (`VOZ`): clérigo (Castilla, Portugal, Navarra), Jaume I en català antic con traducción (Aragón, `libre_cronica_catala.js`, frases en pares), rey de taifas en primera persona y secretario de corte (almorávides, almohades, Granada). `node pruebas/cronica_voces.js [reino]` recorre todas las frases. Regla: toda frase con contenido sale de un hecho anotado; lo demás son fórmulas. Cinco minutos cuentan como un año. Elige hasta 24 hechos por peso (4 por año).
+- **Libro** (`libre_cronica_libro.js`, `RQ.LIBRO.abre`): portada, mapa y miniaturas pintadas en canvas con los datos de la partida. «Guardar» descarga una página con todo dentro.
+- **Pruebas**: `node pruebas/cronica_libre.js` (registro) y `python3 pruebas/cronica_ui.py partida.json carpeta` (libro).
+- **Pendiente**: narración con IA encima de esta, con esta como respaldo.

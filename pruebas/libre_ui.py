@@ -31,5 +31,9 @@ with sync_playwright() as p:
             J("dispatchEvent(new Event('pagehide'))");t=J("RQ.G.sim.t");pg.reload();pg.wait_for_timeout(700);print(pg.inner_text('#b-cont'));pg.click('#b-cont');lista();pg.wait_for_timeout(300)
             if abs(J("RQ.G.sim.t")-t)>2 or not J("!!RQ.G.sim.libre"):mal.append('no se recupera')
             J("RQ.G.sinBorde=true;globalThis.BOT=new RQ.IALibre(RQ.G.sim,RQ.G.yo,'normal')");pg.click('#b-pausa');J("RQ.G.sim.jug.slice(1).forEach(j=>j.seRinde=1)");pg.wait_for_selector('#final.on',timeout=20000);pg.wait_for_timeout(400);foto('final')
+        if J("!!RQ.G.sim.fin"):
+            pg.wait_for_selector('#final.on',timeout=20000);pg.click('.invl');pg.wait_for_selector('#libro .pag .nota',timeout=20000);t=pg.inner_text('#libro')
+            if any(q in t for q in('undefined','NaN','null')) or len(t)<400:mal.append('crónica: '+t[:80])
+            print('crónica:',pg.inner_text('#libro h1').replace(chr(10),' '),'·',pg.locator('#libro .anyo').count(),'años');pg.keyboard.press('Escape')
         pg.wait_for_timeout(300);print(ma,mo,ci,'MAL' if mal or er else 'bien',mal[:12],er[:4]);pg.close()
     b.close()
