@@ -10,7 +10,7 @@ with sync_playwright() as p:
             if J("!!RQ.G.sim.esc.dlg"):
                 k=J("RQ.G.sim.esc.dlg"); pg.wait_for_selector('#decision.on',timeout=15000); foto('d_'+k); d=J("(()=>{const e=document.querySelector('#decision > *');return [e.scrollHeight,e.clientHeight,innerHeight]})()"); print('  dlg',k,J("(RQ.G.sim.t/60).toFixed(1)"),d); J(f"(()=>{{const b=[...document.querySelectorAll('#decision .tres button')],i={ops.get(k,1)-1};(b.find(x=>x.value==i&&!x.disabled)||b.find(x=>!x.disabled)).click()}})()"); pg.wait_for_selector('#b-sigue'); foto('r_'+k); e=J("(()=>{const e=document.querySelector('#decision > *');return [e.scrollHeight,innerHeight]})()"); print('     ',e); pg.click('#b-sigue'); pg.wait_for_timeout(250)
             elif J("!!RQ.G.sim.fin||RQ.G.sim.t>=%f"%(m*60)): break
-    pg.goto('file:///home/claude/reconquista/dist/Frontera.html'); pg.wait_for_timeout(900); pg.click('.cuales button:nth-child(2)'); pg.wait_for_timeout(200)
+    pg.goto('file:///home/claude/reconquista/dist/Frontera.html'); pg.wait_for_timeout(900); pg.click('#t-camp');pg.click('.cuales button:nth-child(2)'); pg.wait_for_timeout(200)
     pg.click('.caps button:nth-child(5)'); pg.wait_for_timeout(400); foto('capitulo'); pg.click('.dosb button:nth-child(1)'); lista(); J("RQ.G.sinBorde=true"); pg.wait_for_timeout(1500); foto('inicio')
     V=lambda n,x,y,rev=1:(J(f"RQ.G.revela={'true' if rev else 'false'};RQ.UI.centra({x},{y})"),pg.wait_for_timeout(1500),foto(n))
     V('villa',49,48); V('rio',30,44); V('llucia',31,70); J("RQ.G.revela=false")

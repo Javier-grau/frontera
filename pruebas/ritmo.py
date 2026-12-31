@@ -8,7 +8,7 @@ with sync_playwright() as p:
     N=['Toledo','Sagrajas','Cuenca','Alarcos','Navas','Mallorca','Burriana','Puig','Valencia','Biar']
     for c in (1,2):
         for i in range(1,6):
-            pg.goto(U); pg.wait_for_timeout(500); pg.click(f'.cuales button:nth-child({c})'); pg.wait_for_timeout(150)
+            pg.goto(U); pg.wait_for_timeout(500); pg.click('#t-camp');pg.click(f'.cuales button:nth-child({c})'); pg.wait_for_timeout(150)
             pg.click(f'.caps button:nth-child({i})'); pg.wait_for_timeout(150)
             if i==1 and c==1: pg.screenshot(path='arte/m_cap.png')
             pg.click('.dosb button:nth-child(1)'); t=pg.inner_text('#carga'); print(N[(c-1)*5+i-1],'|',t.replace('\n',' ')[:120])

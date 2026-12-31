@@ -5,7 +5,7 @@ ma=(sys.argv[1:]+['rio'])[0]
 with sync_playwright() as p:
     b=p.chromium.launch();er=[];pg=b.new_page(viewport={'width':1440,'height':860});pg.add_init_script('globalThis.SIN_MISION=1');pg.on('pageerror',lambda e:er.append(str(e)));J=pg.evaluate
     pg.goto('file:///home/claude/reconquista/dist/Frontera.html');pg.wait_for_timeout(700);pg.click('#t-esc')
-    J(f"Object.assign(RQ.UI.LI,{{mapa:'{ma}',modo:'conquista',civ:'castilla',n:4,riv:['aragon','almohades','nazaries'],tam:'auto',villas:1,recursos:'normal'}})");pg.click('#t-esc');pg.select_option('select.lban','2v2');pg.locator('select.lban').scroll_into_view_if_needed();pg.wait_for_timeout(500);pg.screenshot(path='arte/m_al_menu.png')
+    J(f"Object.assign(RQ.UI.LI,{{mapa:'{ma}',modo:'conquista',civ:'castilla',n:4,riv:['aragon','almohades','nazaries'],tam:'auto',villas:1,recursos:'normal'}})");J("document.querySelector('#t-esc').click()");pg.select_option('select.lban','2v2');pg.locator('select.lban').scroll_into_view_if_needed();pg.wait_for_timeout(500);pg.screenshot(path='arte/m_al_menu.png')
     pg.click('#b-jugar');pg.wait_for_function("RQ.G.sim&&!document.querySelector('#carga').classList.contains('on')",timeout=120000);J("RQ.G.sinBorde=true");pg.wait_for_timeout(600)
     print('bandos',J("JSON.stringify([RQ.G.sim.libre.eq,RQ.G.sim.base.map(b=>[b.x,b.y])])"))
     J("globalThis.BOT=new RQ.IALibre(RQ.G.sim,0,'normal');globalThis.VA=m=>{const G=RQ.G,s=G.sim,F=s.t+m*60;while(s.t<F&&!s.fin){G.ia.paso();BOT.paso();s.paso();if(s.ev.length>300)s.ev.splice(0,150);}}")

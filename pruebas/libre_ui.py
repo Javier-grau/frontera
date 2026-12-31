@@ -6,7 +6,7 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     for ma,mo,ci,n in Q:
         er=[];mal=[];pg=b.new_page(viewport={'width':1512,'height':860});pg.add_init_script('globalThis.SIN_MISION=1');pg.on('pageerror',lambda e:er.append(str(e)));J=pg.evaluate;foto=lambda k:pg.screenshot(path=f'arte/m_l_{ci}_{k}.png')
-        pg.goto('file:///home/claude/reconquista/dist/Frontera.html');pg.wait_for_timeout(700);pg.click('#t-esc');J(f"Object.assign(RQ.UI.LI,{{mapa:'{ma}',modo:'{mo}',civ:'{ci}',n:{n},riv:['azar','azar','azar'],tam:'auto',villas:1,recursos:'normal'}})");pg.click('#t-esc');pg.click('#b-jugar')
+        pg.goto('file:///home/claude/reconquista/dist/Frontera.html');pg.wait_for_timeout(700);pg.click('#t-esc');J(f"Object.assign(RQ.UI.LI,{{mapa:'{ma}',modo:'{mo}',civ:'{ci}',n:{n},riv:['azar','azar','azar'],tam:'auto',villas:1,recursos:'normal'}})");J("document.querySelector('#t-esc').click()");pg.click('#b-jugar')
         lista=lambda:pg.wait_for_function("RQ.G.sim&&!document.querySelector('#carga').classList.contains('on')",timeout=120000);lista();J("RQ.G.sinBorde=true");pg.wait_for_timeout(1200);foto('0_inicio')
         J("globalThis.BOT=new RQ.IALibre(RQ.G.sim,RQ.G.yo,'normal');RQ.G.sim.jug[RQ.G.yo].mult=1")
         AV="(()=>{const G=RQ.G,s=G.sim,F=s.t+%d;while(s.t<F&&!s.fin){G.ia.paso();if(!s.jug[0].cae)BOT.paso();s.paso();for(const e of s.ev)if(e.t==='rinde'&&e.p===G.yo){}if(s.ev.length>300)s.ev.splice(0,150);}})()"

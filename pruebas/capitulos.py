@@ -10,7 +10,7 @@ with sync_playwright() as p:
         pg=b.new_page(viewport={'width':W,'height':H}); pg.add_init_script('globalThis.SIN_MISION=1'); er=[]; pg.on('pageerror',lambda e:(er.append(str(e)),print('ERR',str(e)[:200],(e.stack or '')[:300]))); J=lambda e:pg.evaluate(e)
         foto=lambda k:pg.screenshot(path=f'arte/m_{c}{yo}_{k}.png')
         lista=lambda:pg.wait_for_function("RQ.G.sim&&!document.querySelector('#carga').classList.contains('on')",timeout=120000)
-        pg.goto('file:///home/claude/reconquista/dist/Frontera.html'); pg.wait_for_timeout(700); pg.click(f'.cuales button:nth-child({camp})'); pg.wait_for_timeout(150); pg.click(f'.caps button:nth-child({n})'); pg.wait_for_timeout(200); pg.click(f'.dosb button:nth-child({yo+1})'); lista(); J("RQ.G.sinBorde=true"); pg.wait_for_timeout(900); foto('inicio')
+        pg.goto('file:///home/claude/reconquista/dist/Frontera.html'); pg.wait_for_timeout(700); pg.click('#t-camp');pg.click(f'.cuales button:nth-child({camp})'); pg.wait_for_timeout(150); pg.click(f'.caps button:nth-child({n})'); pg.wait_for_timeout(200); pg.click(f'.dosb button:nth-child({yo+1})'); lista(); J("RQ.G.sinBorde=true"); pg.wait_for_timeout(900); foto('inicio')
         J("globalThis.BOT=new RQ.IA(RQ.G.sim,RQ.G.yo,'normal')")
         AV="(()=>{const G=RQ.G,s=G.sim,F=s.t+%d;while(s.t<F&&!s.fin&&!s.esc.dlg&&!s.esc.epi&&!(s.esc.toma!==undefined&&s.t-s.esc.toma<1)){G.ia.paso();BOT.s=s;BOT.j=s.jug[G.yo];BOT.paso();s.paso();if(s.tick%%60===0){const e=s.esc,h=s.ents.get(e['h'+G.yo]);if(h){h.act='no';h.hp=h.hpMax;}if(s.ev.length>400)s.ev.splice(0,200);}}})()"
         ds=[];mal=[];guard=0
