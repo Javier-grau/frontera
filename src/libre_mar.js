@@ -33,11 +33,13 @@ class LibreMar extends RQ.Libre{
  esAgua(x,y){x|=0;y|=0;return x>=0&&y>=0&&x<this.N&&y<this.N&&this.ter[y*this.N+x]===T.AGUA;}
  /* agua de la masa `mar`, tocando la tierra `lc` (o cualquiera), lo más cerca posible de tx,ty */
  costa(mar,tx,ty,lc,max=70){this.comps();const N=this.N;tx|=0;ty|=0;let m=null,md=1e9;for(let r=0;r<=max&&r<=md+1;r++)for(let yy=-r;yy<=r;yy++)for(let xx=-r;xx<=r;xx+=Math.abs(yy)===r?1:Math.max(1,2*r)){const x=tx+xx,y=ty+yy;if(x<1||y<1||x>=N-1||y>=N-1)continue;const k=y*N+x;if(this._ca[k]!==mar||this.ocup[k])continue;let ok=false;for(let b=-1;b<=1&&!ok;b++)for(let a=-1;a<=1&&!ok;a++){const q=k+b*N+a;if(this.ter[q]!==T.AGUA&&(!lc||this._ca[q]===lc)&&!this.ocup[q])ok=true;}if(!ok)continue;const d=H(xx,yy);if(d<md){md=d;m={x:x+.5,y:y+.5};}}return m;}
+ /* en los ríos de los mapas con nombre no hay puertos: los vados los cortan en trozos */
+ marMin(){return this.libre.rot?400:120;}
  enMar(f){const v=this._mar;this._mar=true;try{return f();}finally{this._mar=v;}}
  enTierra(f){const v=this._mar;this._mar=false;try{return f();}finally{this._mar=v;}}
  /* ---------- crear, chocar, ver ---------- */
  unidad(p,slot,x,y){const u=super.unidad(p,slot,x,y);if(u.s.mar&&(!this.esAgua(u.x,u.y)||this.ocup[(u.y|0)*this.N+(u.x|0)])){const l=this.enMar(()=>this.libreCerca(x|0,y|0,14));if(l){u.x=u.ux=l.x+.5;u.y=u.uy=l.y+.5;}}return u;}
- cabe(p,slot,x,y){if(slot!=='puerto')return super.cabe(p,slot,x,y);const w=X.EDI.puerto.w,N=this.N,j=this.jug[p];if(x<2||y<2||x+w>N-2||y+w>N-2)return false;this.comps();let mar=0;for(let b=0;b<w;b++)for(let a=0;a<w;a++){const k=(y+b)*N+x+a;if(this.ter[k]!==T.AGUA||this.ocup[k]||!j.exp[k])return false;mar=this._ca[k];}if(this._cn[mar]<120)return false;
+ cabe(p,slot,x,y){if(slot!=='puerto')return super.cabe(p,slot,x,y);const w=X.EDI.puerto.w,N=this.N,j=this.jug[p];if(x<2||y<2||x+w>N-2||y+w>N-2)return false;this.comps();let mar=0;for(let b=0;b<w;b++)for(let a=0;a<w;a++){const k=(y+b)*N+x+a;if(this.ter[k]!==T.AGUA||this.ocup[k]||!j.exp[k])return false;mar=this._ca[k];}if(this._cn[mar]<this.marMin())return false;
   let or=0,sal=0;for(let i=0;i<w;i++)for(const[a,b]of[[x+i,y-1],[x+i,y+w],[x-1,y+i],[x+w,y+i]]){const k=b*N+a;if(this.ter[k]===T.AGUA)sal+=this.ocup[k]?0:1;else if(!this.ocup[k])or++;}if(!or||sal<2)return false;for(const u of this.uds)if(u.s.mar&&u.hp>0&&u.x>x-.4&&u.y>y-.4&&u.x<x+w+.4&&u.y<y+w+.4)return false;return true;}
  rej(){super.rej();for(const u of this.uds)if(u.s.mar&&u.hp>0){const k=((u.y/3)|0)*64+((u.x/3)|0);let a=this.rejilla.get(k);if(!a)this.rejilla.set(k,a=[]);a.push(u);}}
  cerca(x,y,r){const o=super.cerca(x,y,r);return this._sinMar?o.filter(u=>!u.s.mar):o;}
@@ -93,5 +95,5 @@ class LibreMar extends RQ.Libre{
  segundo(){super.segundo();if(this.fin)return;for(const e of this.eds)if(e.slot==='puerto'&&e.obra>=1&&e.hp>0)for(const u of this.uds)if(u.p===e.p&&u.s.mar&&u.hp>0&&u.hp<u.hpMax&&this.t-u.golpe>8&&H(u.x-e.cx,u.y-e.cy)<6)u.hp=Math.min(u.hpMax,u.hp+4);}
 }
 RQ.Libre=LibreMar;
-RQ.nuevaLibre=o=>{const n=o.libre.civ.length,t=o.libre.tam;D.N=o.libre.mapa==='peninsula'?Math.max(136,X.TAM[t]||0):X.TAM[t]||X.TAMJ[n];return new LibreMar(o);};
+RQ.nuevaLibre=o=>{const n=o.libre.civ.length,t=o.libre.tam,m=(X.MAPAS[o.libre.mapa]||{}).tam||{};D.N=m[t]||t!=='auto'&&X.TAM[t]||m[n]||X.TAMJ[n];return new LibreMar(o);};
 })();

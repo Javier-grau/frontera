@@ -262,3 +262,13 @@ Lo usan los diez capítulos. Las piezas comunes están en `src/v2.js` (`RQ.V2`):
 - `ui.js`: las sombras de edificios y árboles se posan juntas en el suelo guardado (`sombras`, `haySom`): se rehacen solo cuando cambia algo.
 - **Banderas**: sin color de jugador. Documentadas: Castilla y León, Castilla, Aragón, Portugal, Navarra y la verde con orla blanca de las taifas. Lisas: almorávides (negra), almohades (blanca), Granada (roja). En campaña, `TELA_CAP` dice la de cada capítulo. El emblema completo sale en la portada de cada reino y en la entrada «Banderas y escudos».
 - Las tropas son las de antes: solo se igualan el tono y la dirección de la sombra al pintarlas.
+
+## Mapas con nombre propio (31 de diciembre)
+- **Archivo**: `src/libre_tierras.js`. Cada tierra es un método de `RQ.Libre` que devuelve `{bases, villas, riscos, bosques, recursos, rotulos, pasillos, pisa, ter, cose}`; `generar()` pone lo demás (`pen` = cualquier mapa de este tipo). Sin simetría: se cuida que cada reino tenga recursos cerca, no que el terreno sea igual.
+- **Ríos** (`rios`): agua honda de unas 3 casillas; solo se cruzan por vados y puentes. `cose` abre un vado si queda un trozo de tierra encerrado. En ellos no hay puertos (`marMin`).
+- **Caminos** (`caminosTierra`): buscan de verdad la ruta entre reinos, villas y puertos de sierra, y despejan el paso.
+- **Tamaño por mapa**: `X.MAPAS[m].tam` manda sobre `X.TAM`. Península 200 (2 jugadores) o 240; Despeñaperros 116/136/152 y 200 en enorme.
+- **Villas nuevas**: en `LORE.villas` con `solo:1`; no salen en Frontera ni en los mapas al azar.
+- **Rótulos**: `sim.libre.rot`, se guardan con la partida.
+- **Rutas**: `ruta()` consulta las casillas directamente. La máquina abandona las obras a las que nadie llega (`sinPaso`): eran la causa de los tirones.
+- **Cuidado**: la crónica llamó `baja` a un método que ya usaban los barcos y nadie podía desembarcar. Ahora es `anotaBaja`. Tras tocar métodos de `Libre`, pasar `pruebas/mar.js`.

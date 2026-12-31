@@ -49,7 +49,7 @@ class Sim{
   camino(this.base[0],pv(-9,0),true);camino(this.base[0],cv(vp[1]),true);camino(this.base[0],cv(vp[2]),true);
   camino(cv(vp[1]),pv(-2,28),true);camino(cv(vp[2]),pv(-2,-28),true);camino(cv(vp[1]),pv(-3,50),false);camino(cv(vp[2]),pv(-3,-50),false);
   // villas
-  const nombres=(RQ.LORE&&RQ.LORE.villas||[]).slice(); for(let i=nombres.length-1;i>0;i--){const j=(R()*(i+1))|0;[nombres[i],nombres[j]]=[nombres[j],nombres[i]];}
+  const nombres=(RQ.LORE&&RQ.LORE.villas||[]).filter(v=>!v.solo); for(let i=nombres.length-1;i>0;i--){const j=(R()*(i+1))|0;[nombres[i],nombres[j]]=[nombres[j],nombres[i]];}
   vp.forEach((p,i)=>{const l=nombres[i]||{id:'v'+i,nombre:'Villa '+(i+1),nombreAndalusi:'',nota:''};
    const v={id:this.sig++,k:'v',x:p.x,y:p.y,w:4,cx:p.x+2,cy:p.y+2,lore:l,estilo:i%3,hp:D.VILLA.hp,hpMax:D.VILLA.hp,estado:'libre',p:-1,vigor:1,cd:0,enojo:[-99,-99],tEstado:0,repob:[],rendida:-1};
    this.ents.set(v.id,v);this.villas.push(v);this.marca(v,v.id);
@@ -101,11 +101,12 @@ class Sim{
  ruta(sx,sy,r,alc,p=-9,rompe=false){
   const N=this.N,g=this._g,pa=this._pa,se=this._sello,ce=this._cer,n=++this._ns;let x0=sx|0,y0=sy|0;if(this.bloq(x0,y0,p)){const l=this.libreCerca(x0,y0,3);if(!l)return null;x0=l.x;y0=l.y;}
   const h=(x,y)=>{const dx=Math.max(r.x-x-.5,0,x+.5-(r.x+r.w)),dy=Math.max(r.y-y-.5,0,y+.5-(r.y+r.w));return Math.max(0,Math.hypot(dx,dy));};
+  const ter=this.ter,ocup=this.ocup,mur=this.mur,mar=!!this._mar,lib=!!this.libre,am=[0,1,2,3].map(q=>p>=0&&this.jug[q]?!!this.amigo(q,p):false),cz=(X,Y)=>{if(X<0||Y<0||X>=N||Y>=N)return true;const k=Y*N+X;if(mar)return ter[k]!==T.AGUA||lib&&ocup[k]!==0;if(ter[k]===T.AGUA)return true;if(ocup[k]===0)return false;const m=mur[k];return m!==p+5&&!(m>4&&am[m-5]);};
   const hp=[],hk=[];const push=(k,f)=>{let i=hp.length;hp.push(f);hk.push(k);while(i>0){const q=(i-1)>>1;if(hp[q]<=f)break;hp[i]=hp[q];hk[i]=hk[q];i=q;}hp[i]=f;hk[i]=k;};
   const pop=()=>{const k=hk[0],f=hp.pop(),kk=hk.pop();if(hp.length){let i=0;const L=hp.length;for(;;){let c=2*i+1;if(c>=L)break;if(c+1<L&&hp[c+1]<hp[c])c++;if(hp[c]>=f)break;hp[i]=hp[c];hk[i]=hk[c];i=c;}hp[i]=f;hk[i]=kk;}return k;};
   const k0=y0*N+x0;g[k0]=0;pa[k0]=-1;se[k0]=n;push(k0,h(x0,y0));let mejor=k0,mh=h(x0,y0),meta=-1;
   while(hp.length){const k=pop();if(ce[k]===n)continue;ce[k]=n;const x=k%N,y=(k/N)|0,hh=h(x,y);if(hh<mh){mh=hh;mejor=k;}if(hh<=alc){meta=k;break;}
-   for(let yy=-1;yy<=1;yy++)for(let xx=-1;xx<=1;xx++){if(!xx&&!yy)continue;const X=x+xx,Y=y+yy;let mu=0;if(this.bloq(X,Y,p)){if(!rompe||X<0||Y<0||X>=N||Y>=N||(xx&&yy)||!this.murAjeno(Y*N+X,p))continue;mu=14;}if(xx&&yy&&(this.bloq(x,Y,p)||this.bloq(X,y,p)))continue;const q=Y*N+X;if(ce[q]===n)continue;const G=g[k]+mu+(xx&&yy?1.414:1)*(this.ter[q]===T.VADO?1.7:1);if(se[q]!==n||G<g[q]){se[q]=n;g[q]=G;pa[q]=k;push(q,G+h(X,Y));}}}
+   for(let yy=-1;yy<=1;yy++)for(let xx=-1;xx<=1;xx++){if(!xx&&!yy)continue;const X=x+xx,Y=y+yy;let mu=0;if(cz(X,Y)){if(!rompe||X<0||Y<0||X>=N||Y>=N||(xx&&yy)||!this.murAjeno(Y*N+X,p))continue;mu=14;}if(xx&&yy&&(cz(x,Y)||cz(X,y)))continue;const q=Y*N+X;if(ce[q]===n)continue;const G=g[k]+mu+(xx&&yy?1.414:1)*(ter[q]===T.VADO?1.7:1);if(se[q]!==n||G<g[q]){se[q]=n;g[q]=G;pa[q]=k;push(q,G+h(X,Y));}}}
   const fin=meta>=0?meta:mejor;const c=[];for(let k=fin;k>=0;k=pa[k])c.push({x:k%N+.5,y:((k/N)|0)+.5});c.reverse();let muro=0;if(rompe)for(let i=0;i<c.length;i++){const k=(c[i].y|0)*N+(c[i].x|0);if(this.murAjeno(k,p)){muro=this.ocup[k];c.length=i;break;}}
   const o=[];let a={x:sx,y:sy},i=0;while(i<c.length){let j=i;while(j+1<c.length&&j-i<14&&this.recto(a.x,a.y,c[j+1].x,c[j+1].y,p))j++;o.push(c[j]);a=c[j];i=j+1;}
   o.llega=meta>=0&&!muro;o.muro=muro;return o;}

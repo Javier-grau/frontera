@@ -9,10 +9,10 @@ P.anota=function(k,o){const c=this.cron();if(c.h.length<R.tope)c.h.push(Object.a
 /* en qué sitio pasó: la villa más cercana, la tierra de un reino o campo abierto */
 P.paraje=function(x,y){let m=null,md=13;for(const v of this.villas){const d=H(v.cx-x,v.cy-y);if(d<md){md=d;m={v:v.lore.id};}}if(m)return m;md=24;for(const j of this.jug){const d=H(j.casa.x-x,j.casa.y-y);if(d<md){md=d;m={r:j.i};}}return m||{};};
 const mata=P.mata;P.mata=function(o,ap){const q=o.k==='u'?{x:o.x,y:o.y}:{x:o.cx,y:o.cy};if(o.k==='u'&&o.slot==='rey'&&ap>=0&&!this.jug[o.p].fuera)this.anota('rey',{p:o.p,a:ap,...this.paraje(q.x,q.y)});
- if(ap>=0&&!this.amigo(ap,o.p)&&!this.jug[o.p].fuera&&!(o.k==='e'&&(o.obra<1||o.plano||o.s.muro)))this.baja(o,ap,q);
+ if(ap>=0&&!this.amigo(ap,o.p)&&!this.jug[o.p].fuera&&!(o.k==='e'&&(o.obra<1||o.plano||o.s.muro)))this.anotaBaja(o,ap,q);
  if(o.k==='u'&&o.guar&&o.guar.length>3&&ap>=0)this.anota('hunde',{p:o.p,a:ap,n:o.guar.length});
  return mata.call(this,o,ap);};
-P.baja=function(o,ap,q){const c=this.cron();c.ul=c.ul||{};c.ul[o.p]=ap;if(o.s&&o.s.mar)return;let b=null,md=R.cerca;for(const a of c.ac){const d=H(a.x-q.x,a.y-q.y);if(d<md){md=d;b=a;}}
+P.anotaBaja=function(o,ap,q){const c=this.cron();c.ul=c.ul||{};c.ul[o.p]=ap;if(o.s&&o.s.mar)return;let b=null,md=R.cerca;for(const a of c.ac){const d=H(a.x-q.x,a.y-q.y);if(d<md){md=d;b=a;}}
  if(!b)c.ac.push(b={t0:Math.round(this.t),t1:0,x:q.x,y:q.y,n:0,m:{},g:{},e:{},gr:[],s:{}});
  b.t1=this.t;if(o.k==='e'){const L=b.e[o.p]=b.e[o.p]||{};L[ap]=(L[ap]||0)+1;if(R.GRANDE.includes(o.slot))b.gr.push([o.p,ap,o.slot]);b.x+=(q.x-b.x)*.05;b.y+=(q.y-b.y)*.05;return;}
  if(o.slot==='aldeano'){b.g[o.p]=(b.g[o.p]||0)+1;b.ga=ap;return;}

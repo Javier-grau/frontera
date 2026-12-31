@@ -1,5 +1,5 @@
 // reglas de las alianzas: node pruebas/alianzas.js
-for(const f of['mates','lore','data','sim','ai','mapas','libre_datos','libre','libre_mar','libre_ia','libre_alianza','libre_cronica','guardar'])require('../src/'+f+'.js');const RQ=globalThis.RQ;let mal=0;const ok=(n,v,x='')=>{if(!v)mal++;console.log(v?'  bien':'  MAL ',n,x);};
+for(const f of['mates','lore','data','sim','ai','mapas','libre_datos','libre','libre_tierras','libre_mar','libre_ia','libre_alianza','libre_cronica','guardar'])require('../src/'+f+'.js');const RQ=globalThis.RQ;let mal=0;const ok=(n,v,x='')=>{if(!v)mal++;console.log(v?'  bien':'  MAL ',n,x);};
 const nueva=(o={})=>{const s=RQ.nuevaLibre({semilla:o.se||5,yo:o.yo,libre:{mapa:o.mapa||'meseta',modo:o.modo||'conquista',villas:1,civ:['castilla','aragon','almohades','nazaries'],eq:o.eq===undefined?[0,0,1,1]:o.eq,recursos:'normal'}});return s;},corre=(s,t)=>{const E=[];for(let i=0;i<t*20&&!s.fin;i++){s.paso();E.push(...s.ev);s.ev.length=0;}return E;};
 for(let k=1;k<=6;k++){const s=nueva({se:k}),d=(a,b)=>Math.hypot(s.base[a].x-s.base[b].x,s.base[a].y-s.base[b].y);if(d(0,1)>d(0,2)+5&&d(0,1)>d(0,3)+5)ok('los aliados salen juntos, semilla '+k,false);}ok('los aliados salen juntos',true);
 {const s=nueva(),b=s.jug[1].casa;ok('se ve lo del aliado y no lo del rival',s.ve(0,b.x,b.y)&&!s.ve(0,s.jug[2].casa.x,s.jug[2].casa.y));}

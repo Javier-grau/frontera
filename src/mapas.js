@@ -78,5 +78,5 @@ M.pinta=(c,o)=>{const g=c.getContext('2d'),w=c.width,h=c.height,e=w/760,IS=o.sin
  // rosa de los vientos
  g.save();g.translate(X(-9.0),Y(36.35));for(let i=0;i<8;i++){g.rotate(Math.PI/4);const r=(i%2?25:15)*e;g.beginPath();g.moveTo(0,-r);g.lineTo(3.6*e,-4*e);g.lineTo(0,0);g.closePath();g.fillStyle='#3a2618';g.fill();g.beginPath();g.moveTo(0,-r);g.lineTo(-3.6*e,-4*e);g.lineTo(0,0);g.closePath();g.fillStyle='#e6d7ae';g.fill();g.strokeStyle='#3a2618';g.lineWidth=.8*e;g.stroke();}g.font=`700 ${13*e}px Almendra,Georgia,serif`;g.textAlign='center';g.fillStyle='#3a2618';g.fillText('N',0,-34*e);g.restore();
  g.strokeStyle='#3a2618';g.lineWidth=7*e;g.strokeRect(0,0,w,h);g.strokeStyle='#d6a23a';g.lineWidth=1.6*e;g.strokeRect(6.5*e,6.5*e,w-13*e,h-13*e);};
-M.DATOS={TIERRA,RIOS:RIOS.map(r=>r.slice(1)),SIERRAS:SIE.map(q=>[q[0],q[1]]).concat(PIR.slice(1).map((p,i)=>[PIR[i],p]))};
+M.DATOS={TIERRA,RIOS:RIOS.map(r=>r.slice(1)),GRANDES:RIOS.map(r=>!r[0]),SIERRAS:SIE.map(q=>[q[0],q[1]]).concat(PIR.slice(1).map((p,i)=>[PIR[i],p]))};
 })();

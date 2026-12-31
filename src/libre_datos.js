@@ -167,7 +167,8 @@ X.MAPAS={
  albufera:{n:'Albufera',t:'Una laguna grande en el centro, cañas y regadío. Todos los caminos dan la vuelta al agua.'},
  isla:{n:'Isla',t:'Una isla para todos y mar por los cuatro costados. Se puede ir andando a la guerra, o llegar por la espalda en barco.'},
  archipielago:{n:'Archipiélago',mar:1,t:'Cada reino en su isla. Sin puerto no hay guerra, ni villas, ni oro para todos: hay que embarcar.'},
- peninsula:{n:'Península',t:'La geografía real: costa, ríos y sierras en su sitio, y cada reino cerca del suyo. Las distancias están encogidas.'}
+ peninsula:{n:'Península',t:'La geografía real: costa, ríos y sierras en su sitio, y cada reino cerca del suyo. Los ríos grandes solo se cruzan por sus puentes y vados. Es el mapa más grande.',tam:{2:200,3:240,4:240,pequeno:200,mediano:200,grande:200,enorme:240}},
+ despenaperros:{n:'Despeñaperros',t:'Arriba, el llano manchego; abajo, el alto Guadalquivir; en medio, Sierra Morena. Solo se pasa por unos pocos puertos, y no todos son igual de anchos. No es un mapa simétrico.',h:'En 1212 el paso principal de la sierra era el puerto del Muradal. El ejército cristiano encontró guardada la garganta de la Losa, que coincide más o menos con Despeñaperros, y tuvo que buscar otro camino hasta Las Navas. La carretera por Despeñaperros es del siglo XVIII.',tam:{2:116,3:136,4:152,enorme:200}}
 };
 X.MODOS={
  conquista:{n:'Conquista',t:'Destruye a tus rivales. También ganas si tu maravilla aguanta seis minutos en pie o si guardas todas las reliquias durante ocho.'},
