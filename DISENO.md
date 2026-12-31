@@ -272,3 +272,10 @@ Lo usan los diez capítulos. Las piezas comunes están en `src/v2.js` (`RQ.V2`):
 - **Rótulos**: `sim.libre.rot`, se guardan con la partida.
 - **Rutas**: `ruta()` consulta las casillas directamente. La máquina abandona las obras a las que nadie llega (`sinPaso`): eran la causa de los tirones.
 - **Cuidado**: la crónica llamó `baja` a un método que ya usaban los barcos y nadie podía desembarcar. Ahora es `anotaBaja`. Tras tocar métodos de `Libre`, pasar `pruebas/mar.js`.
+
+### Segunda tanda de mapas y puentes (31 de diciembre)
+- **La Raya del Duero** (`duero`) y **Huerta de Valencia** (`huerta`): comparten `marco()` (coordenadas u,v; reparto de sitios; ríos con meandros). `X.TIERRAS` dice qué método dibuja cada mapa. Un mapa nuevo = un método, una entrada en `X.TIERRAS` y otra en `X.MAPAS`.
+- **Puentes**: `arte/edificios/piezas/puente.py`, módulos de un arco en cuatro orientaciones. `puentes()` en `ui.js` convierte cada mancha de casillas PUENTE en un puente recto; es solo dibujo. Valen también para la campaña, salvo el foso de Burriana y el puente de barcas de Sevilla.
+- **«Enorme»** pasa de 152 a 200 en todos los mapas; Península, 240.
+- **Rutas largas**: en partida libre, como mucho siete por paso; las demás esperan un instante. Quita los tirones al mover un ejército.
+- **Pesqueros**: descargan a 2,4 casillas del puerto; antes podían quedarse atascados delante.

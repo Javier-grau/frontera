@@ -1067,5 +1067,5 @@ function icono(clase,id,bando){ if(!(clase in FONDO)) clase='orden'; const bn=CO
 
 // la misma figura a más resolución, para la enciclopedia
 function retrato(b,r){ const Q=hayFig(b,r); if(Q){ const e=Q.p[4]/27; return {img:Q.r,w:Q.p[0]/e,h:Q.p[1]/e,ax:Q.p[2]/e,ay:Q.p[3]/e}; } return memo('retrato|'+b+r,()=>{ const v=S,q=new Map(CACHE); S=7; CACHE.clear(); try{ return unidad(b,r,'quieto',1,0); } finally{ S=v; CACHE.clear(); q.forEach((x,y)=>CACHE.set(y,x)); } }); }
-RQ.ART = { S, PJ, blason, suelo, dibujos, telas:t=>{ TELAS={castilla:'castillo',andalus:'almohades',...t}; }, reino:v=>{ REI=v||''; }, tinta:n=>{ TIN=n|0; }, get tin(){ return TIN; }, corona:v=>{ if(v!==CORONA){ CORONA=v; CACHE.clear(); } }, lista, abreLaminas, laminas:()=>listas, retrato, COLOR, tile, unidad, edificio, muro, villa, nodo, proyectil, icono, estandarte, FOTOGRAMAS:NF, _cache:CACHE, hojas:HOJA };
+RQ.ART = { S, PJ, dib, blason, suelo, dibujos, telas:t=>{ TELAS={castilla:'castillo',andalus:'almohades',...t}; }, reino:v=>{ REI=v||''; }, tinta:n=>{ TIN=n|0; }, get tin(){ return TIN; }, corona:v=>{ if(v!==CORONA){ CORONA=v; CACHE.clear(); } }, lista, abreLaminas, laminas:()=>listas, retrato, COLOR, tile, unidad, edificio, muro, villa, nodo, proyectil, icono, estandarte, FOTOGRAMAS:NF, _cache:CACHE, hojas:HOJA };
 })();

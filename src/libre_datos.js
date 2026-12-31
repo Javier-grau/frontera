@@ -2,7 +2,7 @@
 /* PARTIDA LIBRE: unidades, edificios, mejoras, épocas y civilizaciones. No toca las reglas de la campaña. */
 const RQ=globalThis.RQ,D=RQ.DATA,L=RQ.LORE;
 const c=(alimento=0,madera=0,piedra=0,oro=0)=>({alimento,madera,piedra,oro});
-const X=RQ.LIBRE={TOPE:{2:150,3:125,4:100},TAM:{pequeno:96,mediano:116,grande:136,enorme:152},TAMJ:{2:96,3:116,4:136},VENTAJA:{maravilla:360,reliquias:480}};
+const X=RQ.LIBRE={TOPE:{2:150,3:125,4:100},TAM:{pequeno:96,mediano:116,grande:136,enorme:200},TAMJ:{2:96,3:116,4:136},VENTAJA:{maravilla:360,reliquias:480}};
 X.INICIO={normal:c(250,250,150,100),abundante:c(700,700,400,400)};
 X.EPOCAS=[L.epocas[0],L.epocas[1],L.epocas[2],{nombre:'Estrecho',fechas:'Siglos XIII-XIV',nota:{
  castilla:'Castilla y los benimerines se disputan los puertos del Estrecho. En los asedios se empieza a oír la pólvora.',
@@ -168,7 +168,9 @@ X.MAPAS={
  isla:{n:'Isla',t:'Una isla para todos y mar por los cuatro costados. Se puede ir andando a la guerra, o llegar por la espalda en barco.'},
  archipielago:{n:'Archipiélago',mar:1,t:'Cada reino en su isla. Sin puerto no hay guerra, ni villas, ni oro para todos: hay que embarcar.'},
  peninsula:{n:'Península',t:'La geografía real: costa, ríos y sierras en su sitio, y cada reino cerca del suyo. Los ríos grandes solo se cruzan por sus puentes y vados. Es el mapa más grande.',tam:{2:200,3:240,4:240,pequeno:200,mediano:200,grande:200,enorme:240}},
- despenaperros:{n:'Despeñaperros',t:'Arriba, el llano manchego; abajo, el alto Guadalquivir; en medio, Sierra Morena. Solo se pasa por unos pocos puertos, y no todos son igual de anchos. No es un mapa simétrico.',h:'En 1212 el paso principal de la sierra era el puerto del Muradal. El ejército cristiano encontró guardada la garganta de la Losa, que coincide más o menos con Despeñaperros, y tuvo que buscar otro camino hasta Las Navas. La carretera por Despeñaperros es del siglo XVIII.',tam:{2:116,3:136,4:152,enorme:200}}
+ despenaperros:{n:'Despeñaperros',t:'Arriba, el llano manchego; abajo, el alto Guadalquivir; en medio, Sierra Morena. Solo se pasa por unos pocos puertos, y no todos son igual de anchos. No es un mapa simétrico.',h:'En 1212 el paso principal de la sierra era el puerto del Muradal. El ejército cristiano encontró guardada la garganta de la Losa, que coincide más o menos con Despeñaperros, y tuvo que buscar otro camino hasta Las Navas. La carretera por Despeñaperros es del siglo XVIII.',tam:{2:116,3:136,4:152,enorme:200}},
+ duero:{n:'La Raya del Duero',t:'Un río ancho con pocos pasos y castillos en las dos orillas. El oro y la piedra están junto al agua, así que tarde o temprano habrá que bajar a por ellos. No es un mapa simétrico.',h:'Los condes castellanos llegaron al Duero en 912, y durante más de un siglo el río fue la raya con al-Ándalus. San Esteban y Osma cambiaron de manos varias veces.',tam:{2:116,3:136,4:152,enorme:200}},
+ huerta:{n:'Huerta de Valencia',t:'Llano fértil entre la sierra y el mar, abierto a todos. La comida está abajo; el oro y la piedra, arriba. Quien empieza en el altiplano está más seguro, pero no tiene puerto.',h:'Jaume I no fue derecho a la ciudad. Tomó Burriana en 1233, venció en El Puig en 1237, entró en Valencia en 1238 y bajó después hasta Alzira, Xàtiva y Biar.',tam:{2:116,3:136,4:152,enorme:200}}
 };
 X.MODOS={
  conquista:{n:'Conquista',t:'Destruye a tus rivales. También ganas si tu maravilla aguanta seis minutos en pie o si guardas todas las reliquias durante ocho.'},

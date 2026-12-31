@@ -161,7 +161,7 @@ class Sim{
  anexionar(p,id){const v=this.ents.get(id),j=this.jug[p],A=D.VILLA.anexion;if(!v||v.k!=='v'||v.p!==p||v.estado!=='parias')return{error:'No disponible'};if(this.t-v.tEstado<A.espera)return{error:'El pacto es demasiado reciente'};if(j.palabra<A.palabra)return{error:'Necesitas Palabra '+A.palabra};if(!this.paga(j,A.coste))return{error:'Faltan recursos'};v.estado='capitulada';v.tEstado=this.t;this.ev.push({t:'anexion',p,id});return{};}
  genteRepoblar(p){return D.BONUS[this.jug[p].bando].repoblarGente||D.VILLA.repoblar.gente;}
  /* ================= Bucle ================= */
- paso(){
+ paso(){this._nr=0;
   if(this.fin)return;this.tick++;this.t=this.tick*DT;const s=this.tick;
   this.rej();
   for(const u of this.uds)if(u.hp>0)this.pasoU(u);
@@ -217,7 +217,7 @@ class Sim{
  /* ---------- unidades ---------- */
  anda(u,destino,alc,rompe){ // devuelve 'llega' | 'anda' | 'no' | 'muro' (u.mu = muralla que cierra el paso)
   if(u.slot==='bastida'&&!this.tiran(u)){u.est='quieto';return'anda';}
-  if(!u.ruta){const r=this.ruta(u.x,u.y,destino,alc,u.p,rompe&&u.slot!=='aldeano'&&(u.s.alc<2||u.s.clase==='asedio'));if(!r)return'no';u.ruta=r;u.ri=0;u.rx=destino.x;u.ry=destino.y;if(!r.length){u.ruta=null;if(r.muro){u.mu=this.brecha(u,r.muro);return'muro';}return'llega';}}
+  if(!u.ruta){/* partida libre: las rutas largas se reparten entre varios pasos, para que mover un ejército no dé un tirón */if(this.libre&&Math.abs(u.x-destino.x)+Math.abs(u.y-destino.y)>26){if(this._nr>=7)return'anda';this._nr++;}const r=this.ruta(u.x,u.y,destino,alc,u.p,rompe&&u.slot!=='aldeano'&&(u.s.alc<2||u.s.clase==='asedio'));if(!r)return'no';u.ruta=r;u.ri=0;u.rx=destino.x;u.ry=destino.y;if(!r.length){u.ruta=null;if(r.muro){u.mu=this.brecha(u,r.muro);return'muro';}return'llega';}}
   let pr=(u.o&&u.o.vl&&!u.obj?u.o.vl:u.s.vel)*DT;const k=(u.y|0)*this.N+(u.x|0);if(this.ter[k]===T.VADO)pr*=.6;else if(this.ter[k]===T.CAMINO||this.ter[k]===T.PUENTE)pr*=1.08;
   while(pr>0&&u.ri<u.ruta.length){const w=u.ruta[u.ri],dx=w.x-u.x,dy=w.y-u.y,d=Math.hypot(dx,dy);if(d<=pr+.02){if(!this.bloq(w.x|0,w.y|0,u.p)){u.x=w.x;u.y=w.y;}else{u.ruta=null;return'anda';}pr-=d;u.ri++;continue;}
    const nx=u.x+dx/d*pr,ny=u.y+dy/d*pr;if(this.bloq(nx|0,ny|0,u.p)){if(!this.bloq(nx|0,u.y|0,u.p))u.x=nx;else if(!this.bloq(u.x|0,ny|0,u.p))u.y=ny;else{u.ruta=null;u.atasco++;}}else{u.x=nx;u.y=ny;}u.dir=RQ.dirDe(dx,dy);pr=0;}
@@ -309,8 +309,8 @@ class Sim{
  almacenDe(u,r){let m=null,md=1e9;for(const e of this.eds)if(e.p===u.p&&e.obra>=1&&e.hp>0&&e.s.deja&&e.s.deja.includes(r)){const d=this.distRect(u.x,u.y,e);if(d<md){md=d;m=e;}}for(const v of this.villas)if(v.p===u.p&&v.estado==='capitulada'){const d=this.distRect(u.x,u.y,v);if(d<md){md=d;m=v;}}return m;}
  entrega(u){const j=this.jug[u.p];j.res[u.carga]+=u.cant;j.est.recolectado+=u.cant;u.cant=0;}
  lleva(u,o){if(!o.a||!this.ents.get(o.a)||this.tick%60===0){const a=this.almacenDe(u,u.carga);if(!a){this.siguiente(u);return;}if(o.a!==a.id){o.a=a.id;u.ruta=null;}}const a=this.ents.get(o.a);if(u.est==='trabajar')u.ruta=null;
-  if(this.distRect(u.x,u.y,a)<=.8){this.entrega(u);u.ruta=null;o.a=null;return;}const r=this.anda(u,a,.72);if(r==='no'&&++u.atasco>6){if(this.muroCerca(u,6,true))this.avisa(u.p,'Una muralla corta el paso a tus pobladores: abre una puerta.');this.siguiente(u);}}
- deposita(u,o){const a=this.ents.get(o.id);if(!a||u.cant<=0){this.siguiente(u);return;}if(this.distRect(u.x,u.y,a)<=.8){this.entrega(u);const r=u.carga;const c=u.o;this.siguiente(u);if(!u.o)this.otroNodo(u,c,r);return;}const r=this.anda(u,a,.72);if(r==='no'&&++u.atasco>6)this.siguiente(u);}
+  if(this.distRect(u.x,u.y,a)<=(u.s.mar?2.4:.8)){this.entrega(u);u.ruta=null;o.a=null;return;}const r=this.anda(u,a,.72);if(r==='no'&&++u.atasco>6){if(this.muroCerca(u,6,true))this.avisa(u.p,'Una muralla corta el paso a tus pobladores: abre una puerta.');this.siguiente(u);}}
+ deposita(u,o){const a=this.ents.get(o.id);if(!a||u.cant<=0){this.siguiente(u);return;}if(this.distRect(u.x,u.y,a)<=(u.s.mar?2.4:.8)){this.entrega(u);const r=u.carga;const c=u.o;this.siguiente(u);if(!u.o)this.otroNodo(u,c,r);return;}const r=this.anda(u,a,.72);if(r==='no'&&++u.atasco>6)this.siguiente(u);}
  construye(u,o){const e=this.ents.get(o.id);if(!e||e.k!=='e'||e.p!==u.p||(e.obra>=1&&e.hp>=e.hpMax)){this.trasObra(u,e);return;}
   if(this.distRect(u.x,u.y,e)>(e.plano?.4:.85)){const a=this.anda(u,e,e.plano?.3:.72);if(a==='no'&&++u.atasco>5)this.siguiente(u);return;}
   if(u.est!=='trabajar'){u.est='trabajar';u.ta=0;u.ruta=null;}this.mira(u,e);
