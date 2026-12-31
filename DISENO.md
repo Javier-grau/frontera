@@ -279,3 +279,8 @@ Lo usan los diez capítulos. Las piezas comunes están en `src/v2.js` (`RQ.V2`):
 - **«Enorme»** pasa de 152 a 200 en todos los mapas; Península, 240.
 - **Rutas largas**: en partida libre, como mucho siete por paso; las demás esperan un instante. Quita los tirones al mover un ejército.
 - **Pesqueros**: descargan a 2,4 casillas del puerto; antes podían quedarse atascados delante.
+
+## Ajuste de «Fácil» en la partida libre (31 de diciembre)
+
+- Solo `NV.facil` de `libre_ia.js`: recolecta algo menos, tiene menos pobladores, investiga menos y ataca unos tres minutos más tarde con la mitad de tropa. El aliado usa el mismo nivel. Reliquias y maravilla siguen contando.
+- Medido con `pruebas/facil.js`: un jugador simulado con la economía de una partida real de principiante (unos 13.700 recursos a los 32 minutos).

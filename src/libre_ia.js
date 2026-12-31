@@ -1,7 +1,7 @@
 (function(){const Math=globalThis.RQ.MATE;
 /* PARTIDA LIBRE: el rival. Usa las mismas órdenes que una persona; en difícil recolecta un 12 % más y en fácil un 20 % menos. */
 const RQ=globalThis.RQ,D=RQ.DATA,X=RQ.LIBRE,H=Math.hypot;
-const NV={facil:{mult:.8,reli:2,ald:[19,30,40,46],cada:2,desde:840,pausa:210,ola:.65,tec:2,tropa:34,sube:[17,28,38]},
+const NV={facil:{mult:.7,reli:2,ald:[18,27,34,38],cada:2.3,desde:1000,pausa:270,ola:.52,tec:2.4,tropa:28,sube:[16,25,32]},
  normal:{mult:1,reli:3,ald:[24,40,58,66],cada:1.1,desde:470,pausa:95,ola:1,tec:1,tropa:75,sube:[20,32,48]},
  dificil:{mult:1.12,reli:5,ald:[27,46,70,80],cada:.7,desde:360,pausa:50,ola:1.1,tec:0,tropa:90,sube:[21,33,50]}};
 const ECO=['yugo','hachas','vetas','carretas','jubones','noria','sierras','afinado','acemilas','barbecho','serreria','cunas','sillares'];
