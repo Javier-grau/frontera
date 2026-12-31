@@ -254,3 +254,11 @@ Lo usan los diez capítulos. Las piezas comunes están en `src/v2.js` (`RQ.V2`):
 - **Libro** (`libre_cronica_libro.js`, `RQ.LIBRO.abre`): portada, mapa y miniaturas pintadas en canvas con los datos de la partida. «Guardar» descarga una página con todo dentro.
 - **Pruebas**: `node pruebas/cronica_libre.js` (registro) y `python3 pruebas/cronica_ui.py partida.json carpeta` (libro).
 - **Pendiente**: narración con IA encima de esta, con esta como respaldo.
+
+## Gráficos nuevos: todo dibujado en Blender (30 de diciembre)
+- `arte/edificios/`: `edificios.py` (herramientas, materiales, luz única), `andalus.py`, `castellano.py` y `piezas/*.py` (maravillas, villas, campaña, yacimientos). `python3 edificios.py salida pieza[,pieza_0,pieza_1] 48` deja objeto, sombra y anclas. Nombres: los cristianos llevan `cas-`; `_0` replanteo, `_1` obra; `muro0..15` según vecinos.
+- `suelos.py` y `agua.py` hacen las texturas sin costura de `suelo/`; `emblemas.py`, las telas y los escudos. `empaqueta.py` lo junta en `src/recursos/dibujos.json` (`RQ.DIBUJOS`), que se publica en un segundo archivo de recursos por el límite de 25 MiB.
+- `art.js`: `dib(nombre, bando)` recorta la lámina, le pone la bandera (solo a `PRAL`: alcázar, castillo, campamentos y maravillas que son fortaleza) y el tono del reino (`BANO`). Si falta un dibujo, vuelve el antiguo hecho por código.
+- `ui.js`: las sombras de edificios y árboles se posan juntas en el suelo guardado (`sombras`, `haySom`): se rehacen solo cuando cambia algo.
+- **Banderas**: sin color de jugador. Documentadas: Castilla y León, Castilla, Aragón, Portugal, Navarra y la verde con orla blanca de las taifas. Lisas: almorávides (negra), almohades (blanca), Granada (roja). En campaña, `TELA_CAP` dice la de cada capítulo. El emblema completo sale en la portada de cada reino y en la entrada «Banderas y escudos».
+- Las tropas son las de antes: solo se igualan el tono y la dirección de la sombra al pintarlas.
