@@ -15,5 +15,6 @@ js=f'<script>RQ.VERSION="{ver}";</script>\n'+''.join('<script>\n'+c+'\n</script>
 w=r/'web';shutil.rmtree(w,ignore_errors=True);w.mkdir();n=f'recursos.{hashlib.sha256(rec.encode()).hexdigest()[:10]}.js';(w/n).write_text(rec);n2=f'recursos2.{hashlib.sha256(rec2.encode()).hexdigest()[:10]}.js';(w/n2).write_text(rec2)
 esp='<div id="abre" style="position:fixed;inset:0;z-index:99;background:#17141c;color:#f1e6cd;display:grid;place-content:center;justify-items:center;gap:20px;font:600 19px Georgia,serif"><img alt="" width="150" src="data:image/webp;base64,'+b64('emblema.webp')+'">Cargando Frontera…</div>\n'
 (w/'index.html').write_text(h.replace('<!--JS-->',esp+f'<script src="{n}"></script>\n<script src="{n2}"></script>\n'+js+"<script>document.getElementById('abre').remove();</script>\n"))
+shutil.copy(R/'tarjeta.jpg',w/'tarjeta.jpg')
 (w/'_headers').write_text('/recursos*\n  Cache-Control: public, max-age=31536000, immutable\n')
 print('ok',ver,'dist',(r/'dist/Frontera.html').stat().st_size//1024,'KB · web',[(p.name,p.stat().st_size//1024) for p in w.iterdir()])
