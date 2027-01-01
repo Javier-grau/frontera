@@ -11,10 +11,12 @@ cod=[(r/f'src/{f}.js').read_text().replace('</script','<\\/script') for f in ORD
 ver=hashlib.sha256('\n'.join(cod).encode()).hexdigest()[:10]
 h=(r/'src/index.html').read_text().replace('{{F400}}',b64('almendra-latin-400-normal.woff2')).replace('{{F700}}',b64('almendra-latin-700-normal.woff2')).replace('{{MENU}}',b64('menu.jpg')).replace('{{TITULO}}',b64('titulo.webp')).replace('{{ICONO}}',b64('icono.png'))
 js=f'<script>RQ.VERSION="{ver}";</script>\n'+''.join('<script>\n'+c+'\n</script>\n' for c in cod)
+# contador de visitas de Cloudflare (anónimo, solo en la web; la clave es pública). Al final, para no retrasar el juego
+VISITAS='''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7ad9e6060eed48da88cdffbc1227e1c1"}'></script><!-- End Cloudflare Web Analytics -->\n'''
 (r/'dist').mkdir(exist_ok=True);(r/'dist/Frontera.html').write_text(h.replace('<!--JS-->','<script>'+rec+rec2+'</script>\n'+js))
 w=r/'web';shutil.rmtree(w,ignore_errors=True);w.mkdir();n=f'recursos.{hashlib.sha256(rec.encode()).hexdigest()[:10]}.js';(w/n).write_text(rec);n2=f'recursos2.{hashlib.sha256(rec2.encode()).hexdigest()[:10]}.js';(w/n2).write_text(rec2)
 esp='<div id="abre" style="position:fixed;inset:0;z-index:99;background:#17141c;color:#f1e6cd;display:grid;place-content:center;justify-items:center;gap:20px;font:600 19px Georgia,serif"><img alt="" width="150" src="data:image/webp;base64,'+b64('emblema.webp')+'">Cargando Frontera…</div>\n'
-(w/'index.html').write_text(h.replace('<!--JS-->',esp+f'<script src="{n}"></script>\n<script src="{n2}"></script>\n'+js+"<script>document.getElementById('abre').remove();</script>\n"))
+(w/'index.html').write_text(h.replace('<!--JS-->',esp+f'<script src="{n}"></script>\n<script src="{n2}"></script>\n'+js+"<script>document.getElementById('abre').remove();</script>\n"+VISITAS))
 shutil.copy(R/'tarjeta.jpg',w/'tarjeta.jpg')
 (w/'_headers').write_text('/recursos*\n  Cache-Control: public, max-age=31536000, immutable\n')
 print('ok',ver,'dist',(r/'dist/Frontera.html').stat().st_size//1024,'KB · web',[(p.name,p.stat().st_size//1024) for p in w.iterdir()])
