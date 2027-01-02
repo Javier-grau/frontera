@@ -6,6 +6,9 @@ const lim=(v,a,b)=>v<a?a:v>b?b:v;
 class Libre extends RQ.Sim{
  /* ---------- estadísticas de cada jugador, con sus mejoras ---------- */
  civ(p){return X.CIV[this.libre.civ[p]];}
+ /* si dos juegan con el mismo reino, se distinguen por dónde están: del norte, del sur, de levante o de poniente */
+ lado(p){const l=this.libre.lados;return l&&l[p]||'';}
+ ponLados(){const L=this.libre.lados=this.jug.map(()=>''),D4=[['del norte',-1,-1],['del sur',1,1],['de levante',1,-1],['de poniente',-1,1]],v=new Set();for(const j of this.jug){const c=this.libre.civ[j.i];if(v.has(c))continue;v.add(c);const G=this.jug.filter(q=>this.libre.civ[q.i]===c);if(G.length<2)continue;const cx=G.reduce((a,q)=>a+q.casa.x,0)/G.length,cy=G.reduce((a,q)=>a+q.casa.y,0)/G.length,F=[];for(const q of G)D4.forEach((d,k)=>F.push([(q.casa.x-cx)*d[1]+(q.casa.y-cy)*d[2],q.i,k]));F.sort((a,b)=>b[0]-a[0]||a[1]-b[1]||a[2]-b[2]);const u=new Set();for(const[,p,k]of F)if(!L[p]&&!u.has(k)){L[p]=D4[k][0];u.add(k);}}}
  memo(p){return(this._m=this._m||this.jug.map(()=>({})))[p];}
  tope(){return X.TOPE[this.jug.length]||100;}
  uni(p,k){const m=this.memo(p),q=m['u'+k];if(q)return q;const j=this.jug[p],b=j.bando,cv=this.libre.civ[p],U=X.UNI[k];if(!U)return RQ.uni(b,k);const s=Object.assign({slot:k},U,U[b]||{});delete s.castilla;delete s.andalus;s.bono=Object.assign({},s.bono);s.coste=Object.assign({},s.coste);
@@ -153,7 +156,8 @@ class Libre extends RQ.Sim{
   // reinos
   B.forEach((q,p)=>{const a=this.edificio(p,'alcazar',q.x-2,q.y-2,true),cv=this.civ(p),dx=c-q.x,dy=c-q.y,h=Math.hypot(dx,dy)||1,ux=dx/h,uy=dy/h;this.jug[p].casa={x:a.cx,y:a.cy};this.jug[p].res=Object.assign({},X.INICIO[L.recursos==='abundante'?'abundante':'normal']);for(const k in cv.regalo||{})this.jug[p].res[k]+=cv.regalo[k];
    const na=(L.modo==='regicidio'?8:5)+(cv.pob||0);for(let i=0;i<na;i++){const t=(i-(na-1)/2)*.85;this.unidad(p,'aldeano',a.cx+ux*3.6-uy*t,a.cy+uy*3.6+ux*t);}const ex=this.unidad(p,'ligera',a.cx+ux*5,a.cy+uy*5);ex.nom='Explorador';
-   if(L.modo==='regicidio'){const re=this.unidad(p,'rey',a.cx+ux*4.6-uy*3,a.cy+uy*4.6+ux*3);re.heroe=cv.rey;re.act='no';let m=null;for(let r=7;r<17&&!m;r++)for(let k=0;k<24&&!m;k++){const w=k/24*6.283,x=Math.round(q.x+Math.cos(w)*r-2),y=Math.round(q.y+Math.sin(w)*r-2);let ok=x>1&&y>1&&x<N-6&&y<N-6;for(let yy=-1;yy<5&&ok;yy++)for(let xx=-1;xx<5&&ok;xx++)if(this.ocup[id(x+xx,y+yy)]||ter[id(x+xx,y+yy)]>=T.AGUA)ok=false;if(ok)m={x,y};}if(m)this.edificio(p,'castillo',m.x,m.y,true);}});}
+   if(L.modo==='regicidio'){const re=this.unidad(p,'rey',a.cx+ux*4.6-uy*3,a.cy+uy*4.6+ux*3);re.heroe=cv.rey;re.act='no';let m=null;for(let r=7;r<17&&!m;r++)for(let k=0;k<24&&!m;k++){const w=k/24*6.283,x=Math.round(q.x+Math.cos(w)*r-2),y=Math.round(q.y+Math.sin(w)*r-2);let ok=x>1&&y>1&&x<N-6&&y<N-6;for(let yy=-1;yy<5&&ok;yy++)for(let xx=-1;xx<5&&ok;xx++)if(this.ocup[id(x+xx,y+yy)]||ter[id(x+xx,y+yy)]>=T.AGUA)ok=false;if(ok)m={x,y};}if(m)this.edificio(p,'castillo',m.x,m.y,true);}});
+  this.ponLados();}
 }
 RQ.Libre=Libre;
 })();

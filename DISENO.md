@@ -284,3 +284,11 @@ Lo usan los diez capítulos. Las piezas comunes están en `src/v2.js` (`RQ.V2`):
 
 - Solo `NV.facil` de `libre_ia.js`: recolecta algo menos, tiene menos pobladores, investiga menos y ataca unos tres minutos más tarde con la mitad de tropa. El aliado usa el mismo nivel. Reliquias y maravilla siguen contando.
 - Medido con `pruebas/facil.js`: un jugador simulado con la economía de una partida real de principiante (unos 13.700 recursos a los 32 minutos).
+
+## Opiniones, contador y aviso en móvil (2 de enero)
+
+- `servidor/buzon.js`: un Durable Object con las opiniones y un registro anónimo de partidas (capítulo o mapa, reino, dificultad, duración, resultado). Sin IP, cookies ni identificador de jugador. `/panel` lo enseña con la clave `CLAVE_PANEL`, que se pone como secreto en Cloudflare; sin ella, está cerrado.
+- `src/buzon.js`: la parte del juego. Solo en la web; no cuenta si el navegador pide no ser rastreado ni en el navegador que ha abierto el panel.
+- En el móvil se avisa antes de descargar las imágenes. El icono va como archivo porque Safari no acepta el incrustado.
+- Si dos reinos son el mismo, se distinguen por su sitio: del norte, del sur, de levante o de poniente (`Libre.ponLados`).
+- Prueba: `pruebas/buzon_ui.py`.

@@ -1,6 +1,8 @@
 /* Servidor de Frontera en Cloudflare. No calcula la partida: reparte las órdenes de cada uno, por turnos, a todos los demás.
    Cada sala es un Durable Object. Todo vive en memoria: si se van todos, la sala se olvida. */
 import { DurableObject } from 'cloudflare:workers';
+import { Buzon, atiende } from './buzon.js';
+export { Buzon };
 
 const TURNO = 200;          // milisegundos por turno
 const ATRASO = 15;          // turnos que se espera al más lento antes de parar
@@ -22,6 +24,7 @@ export default {
       if (o && new URL(o).host !== u.host) return json({ error: 'Origen no permitido' }, 403);
       return env.SALAS.get(env.SALAS.idFromName(m[1])).fetch(req);
     }
+    if (['/api/opinion', '/api/partida', '/api/panel'].includes(u.pathname)) return atiende(req, env, u, json);
     if (u.pathname.startsWith('/api/')) return json({ error: 'No existe' }, 404);
     return env.ASSETS.fetch(req);
   },

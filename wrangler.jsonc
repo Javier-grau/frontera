@@ -1,10 +1,10 @@
 {
-  // Configuración de Cloudflare. No hay claves ni contraseñas aquí.
+  // Configuración de Cloudflare. No hay claves ni contraseñas aquí: la del panel (CLAVE_PANEL) se pone como secreto en Cloudflare.
   "name": "frontera",
   "main": "servidor/sala.js",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./web", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
-  "durable_objects": { "bindings": [{ "name": "SALAS", "class_name": "Sala" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }],
+  "durable_objects": { "bindings": [{ "name": "SALAS", "class_name": "Sala" }, { "name": "BUZON", "class_name": "Buzon" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }, { "tag": "v2", "new_sqlite_classes": ["Buzon"] }],
   "observability": { "enabled": true }
 }
