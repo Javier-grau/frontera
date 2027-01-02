@@ -292,3 +292,9 @@ Lo usan los diez capítulos. Las piezas comunes están en `src/v2.js` (`RQ.V2`):
 - En el móvil se avisa antes de descargar las imágenes. El icono va como archivo porque Safari no acepta el incrustado.
 - Si dos reinos son el mismo, se distinguen por su sitio: del norte, del sur, de levante o de poniente (`Libre.ponLados`).
 - Prueba: `pruebas/buzon_ui.py`.
+
+## Repaso de los 14 capítulos (2 de enero)
+
+- Simulados los 14 por los dos bandos y en las tres dificultades, con decisiones históricas y al azar: ningún bloqueo.
+- **No se gana sin jugar** (`V2.ocio`): tras dos minutos sin dar ninguna orden, los tuyos pierden ánimo y el rival se crece. Se avisa en pantalla y en la barra. Vale en Fernando III, Toledo, Cuenca, Burriana y Valencia, donde el pacto llegaba solo.
+- **Cuenca desde dentro**: el cerco de Normal y Difícil era casi imposible; el rival recauda menos y lleva menos tropa.

@@ -21,7 +21,7 @@ V.abre=(s,k)=>{const e=s.esc;e.dlg=k;e.tDlg=s.t;if(!e.vistos.includes(k))e.visto
 V.puede=(s,g)=>g.op.some(o=>!o.si||o.si(s));
 V.agenda=(s,DLG,PAUSA=170)=>{const e=s.esc;if(e.dlg||e.toma!==undefined)return;const TR=e.tregua>s.t;
  if(e.prep&&!TR){if(s.t>=e.prep[1]){const k=e.prep[0];e.prep=0;V.abre(s,k);}return;}
- for(const k in DLG){const g=DLG[k];if(g.fin||g.yo!==e.yo||!g.rep&&e.vistos.includes(k)||e.vistos.length&&s.t-e.tDlg<(g.esp===undefined?PAUSA:g.esp))continue;if(TR&&!g.tr)continue;if(g.hasta&&g.hasta(s))continue;
+ for(const k in DLG){const g=DLG[k];if(e.calma>s.t||g.fin||g.yo!==e.yo||!g.rep&&e.vistos.includes(k)||e.vistos.length&&s.t-e.tDlg<(g.esp===undefined?PAUSA:g.esp))continue;if(TR&&!g.tr)continue;if(g.hasta&&g.hasta(s))continue;
   if(g.si(s)&&V.puede(s,g)){if(g.antes){e.prep=[k,s.t+g.antes(s)];e.vistos.push(k);}else V.abre(s,k);return;}}};
 /* La guerra ha acabado: cartel, unos segundos para verlo y epílogo fuera del mapa */
 V.toma=(s,como,esp)=>{const e=s.esc;if(e.toma!==undefined)return false;e.toma=s.t;e.como=como;e.espera=esp===undefined?15:esp;e.dlg=null;e.prep=0;e.tregua=1e9;if(como==='alcazar')e[RQ.ESC[e.id].barras[1-e.yo]]=0;V.quieta(s);V.cartel(s,como);return true;};
@@ -53,9 +53,13 @@ V.cal=s=>s.esc.cal||0;
 /* y quien cerca tampoco gana a los ocho minutos: las dos primeras veces, la villa entera sube a defender el castillo */
 V.alcastillo=s=>{const e=s.esc;if(e.yo!==0||RQ.ESC[e.id].barras[1]!=='animo'||(e.ncast||0)>1||s.t>960)return;const c=s.eds.find(b=>b.p===1&&b.slot==='alcazar'&&b.hp>0);if(!c||c.hp>c.hpMax*.5)return;e.ncast=(e.ncast||0)+1;c.hp=c.hpMax;for(const[k,n]of[['lancero',8],['tirador',5]])for(let i=0;i<n;i++){const l=s.libreCerca(c.cx+(i%5)-2|0,c.cy+3+(i/5|0)|0);if(l){const u=s.unidad(1,k,l.x+.5,l.y+.5);s.orden(1,[u.id],{t:'atacarmover',x:c.cx,y:c.cy+2});}}V.not(s,'alcastillo',false,'cuerno');};
 V.alreal=s=>{const e=s.esc,c=e.yo===1&&e.campo0&&V.vivo(s,e.campo0);if(!c||c.hp>c.hpMax*.6||(e.nreal||0)>2)return;e.nreal=(e.nreal||0)+1;c.hp=c.hpMax;for(const[k,n]of[['lancero',8],['tirador',5],['pesada',4]])for(let i=0;i<n;i++){const l=s.libreCerca(c.cx+(i%5)-2|0,c.cy+3+(i/5|0)|0);if(l){const u=s.unidad(0,k,l.x+.5,l.y+.5);s.orden(0,[u.id],{t:'atacarmover',x:c.cx,y:c.cy});}}V.not(s,'alreal',false,'cuerno');};
+/* quien no manda nada durante dos minutos pierde la confianza de los suyos, y el rival se crece. Así no se gana un capítulo sin jugarlo */
+V.OCIO=['toledo','cuenca','borriana','valencia'];
+V.ocioso=s=>s.t-(s.esc.tAct||0)>120;
+V.ocio=s=>{if(!V.ocioso(s))return;const e=s.esc,yo=e.yo;V.bar(s,yo,-.13);V.bar(s,1-yo,.11);if(!(e.tOcio>s.t)){e.tOcio=s.t+150;s.ev.push({t:'noticia',p:yo,txt:'Los tuyos esperan órdenes y empiezan a impacientarse',bien:false,son:'alarma'});}};
 V.reloj=(E,o)=>s=>{const e=s.esc;if(s.fin)return;if(e.cal===undefined){e.cal=0;for(const k of['h0','h1','hb','hn','hd','hp','hs']){const u=V.vivo(s,e[k]);if(u&&u.p===e.yo&&!u.ali&&!u.act)u.act='def';}}if(o.real&&o.real(s)||s.fin)return;
  if(e.toma!==undefined){if(o.tras)o.tras(s);V.epilogo(s,E.DLG,o.remata);return;}
- const TR=e.tregua>s.t;e.ac=(e.ac||0)+(typeof o.rit==='function'?o.rit(s):o.rit);if(e.ac>=1){e.ac-=1;if(!TR){e.cal++;o.historia(s);if(s.fin||e.toma!==undefined)return;}}
+ const TR=e.tregua>s.t;e.ac=(e.ac||0)+(typeof o.rit==='function'?o.rit(s):o.rit);if(e.ac>=1){e.ac-=1;if(!TR){e.cal++;if(E.ocio||V.OCIO.includes(e.id))V.ocio(s);o.historia(s);if(s.fin||e.toma!==undefined)return;}}
  if(TR&&o.raya)for(const[c,r,d]of o.raya(s)){const L=s.uds.filter(u=>u.p===e.yo&&u.hp>0&&u.slot!=='aldeano'&&!u.s.mar&&Math.hypot(u.x-c.x,u.y-c.y)<r);if(L.length){s.orden(e.yo,L.map(u=>u.id),{t:'mover',x:d.x,y:d.y},false,true);if(!(e.xlej>s.t)){e.xlej=s.t+20;V.not(s,'lejos',null);}}}
  V.alreal(s);V.alcastillo(s);V.avisa(s);V.agenda(s,E.DLG,o.pausa);};
 V.resuelve=(s,k,i)=>{const e=s.esc,D=RQ.ESC[e.id].DLG,o=D[k]&&D[k].op[i];if(!o||e.dlg!==k||(o.si&&!o.si(s)))return false;e.dlg=null;e.tDlg=s.t;if(D[k].cond)e.tCond=0;o.h(s);return true;};
@@ -68,7 +72,7 @@ V.sordo=C=>{const P=C.prototype.paso;C.prototype.paso=function(){const e=this.s.
 V.NOT={alcastillo:'La villa entera sube a defender el castillo',entran:'Ya nadie defiende la muralla. Abren las puertas sin pedir nada',alreal:'Toda la hueste corre a defender el campamento del rey',tregua:'Tregua: durante unos días nadie pelea',sin_tregua:'Se habla, pero la guerra sigue',rota:'¡La tregua se ha roto!',rendidos:'Ya no pueden más: aceptarán lo que les pidas',niega:'No hay acuerdo. Vuelve la guerra',lejos:'Hay tregua: tus soldados no pueden acercarse a ellos'};
 /* textos: añade consejeros (c), avisos y desenlaces (o:[[riesgo,desenlace],…]) a las escenas de un capítulo */
 V.cose=(D,X)=>{for(const k in X){const q=D[k],x=X[k];if(!q)throw Error('cose '+k);if(x.c)q.cons=x.c;for(const y of['t','alt','n','h','oculta','fe'])if(y in x)q[y]=x[y];(x.o||[]).forEach((o,i)=>{if(o[0]!==null)q.o[i][1]=o[0];q.o[i][3]=o[1];if(o[2]!==undefined)q.o[i][0]=o[2];});}};
-V.medidores=(E,LUG)=>s=>{const e=s.esc,f=p=>[p===e.yo?'Los tuyos':'Ellos',e[E.barras[p]],'<b>'+(p===e.yo?'Los tuyos: ':'Ellos: ')+LUG[p]+'</b>'+E.causas(s,p).map(c=>'<p>'+(c[1]>0?'▲ ':c[1]<0?'▼ ':'· ')+c[0]+'</p>').join('')+'<p style="margin-top:6px">'+(E.pieBarra||'El primero que llegue a cero cede.')+'</p>'];return[f(e.yo),f(1-e.yo)];};
+V.medidores=(E,LUG)=>s=>{const e=s.esc,f=p=>[p===e.yo?'Los tuyos':'Ellos',e[E.barras[p]],'<b>'+(p===e.yo?'Los tuyos: ':'Ellos: ')+LUG[p]+'</b>'+((E.ocio||V.OCIO.includes(e.id))&&p===e.yo&&e.toma===undefined&&!(e.tregua>s.t)&&V.ocioso(s)?[['Nadie les da órdenes',-2]]:[]).concat(E.causas(s,p)).map(c=>'<p>'+(c[1]>0?'▲ ':c[1]<0?'▼ ':'· ')+c[0]+'</p>').join('')+'<p style="margin-top:6px">'+(E.pieBarra||'El primero que llegue a cero cede.')+'</p>'];return[f(e.yo),f(1-e.yo)];};
 /* avisa al bajar de 34 y de 16, con la causa que más pesa */
 V.avisa=s=>{const e=s.esc,E=RQ.ESC[e.id],v=e[E.barras[e.yo]],g=v<16?2:v<34?1:0;if(g>(e.av||0)){e.av=g;const c=E.causas(s,e.yo).filter(c=>c[2]).sort((a,b)=>a[1]-b[1])[0];s.ev.push({t:'noticia',p:e.yo,txt:(g>1?'¡Los tuyos están a punto de rendirse!':'Los tuyos empiezan a flaquear.')+(c?' Lo que más pesa: '+c[2]:''),bien:false,son:'alarma'});}else if(v>42)e.av=0;};
 /* quien defiende gana porque los otros se van: cartel, unos segundos y epílogo propio (escena libre1) */

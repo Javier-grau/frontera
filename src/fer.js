@@ -88,7 +88,7 @@ F.rival=(s,yo,n)=>new IAFer(s,1-yo,n);
 /* ---------- remate común: qué dice cada barra ---------- */
 F.pan=(s,o)=>{const v=s.esc.viveres;o.push(v>70?['Tienen pan de sobra',1]:v>50?['Tienen pan para unas semanas',0]:v>25?['El pan empieza a faltar',-1,'el pan']:v>6?['Queda muy poco pan',-2,'el pan']:['No queda pan',-3,'el hambre']);};
 /* prepara un capítulo: medidores, reloj y piezas del diseño nuevo */
-F.monta=(id,E,o)=>{Object.assign(E,{v2:1,entero:true,corona:true,sinAlcazar:true,resuelve:V2.resuelve,rival:F.rival,objetivo:()=>null});RQ.ESC[id]=E;E.medidores=V2.medidores(E,o.lug);E.tic=V2.reloj(E,o);};
+F.monta=(id,E,o)=>{Object.assign(E,{v2:1,ocio:1,entero:true,corona:true,sinAlcazar:true,resuelve:V2.resuelve,rival:F.rival,objetivo:()=>null});RQ.ESC[id]=E;E.medidores=V2.medidores(E,o.lug);E.tic=V2.reloj(E,o);};
 /* escribe una escena de golpe: h título, t texto, c consejeros, o [[opción, riesgo a la vista, si ocurrió, desenlace]…] */
 F.escena=(S,k,q)=>{S.dlg[k]={h:q.h,g:q.g||'juego',t:q.t,n:q.n,s:q.s,cons:q.c,o:q.o.map(x=>[x[0],x[1],x[2]||'',x[3]]),...(q.fe?{fe:q.fe}:{}),...(q.alt?{alt:q.alt}:{}),...(q.son?{son:q.son}:{}),...(q.oculta?{oculta:1}:{})};};
 })();

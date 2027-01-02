@@ -222,7 +222,7 @@ class IACuenca{
 }
 IACuenca.prototype.clase='IACuenca';RQ.IACuenca=IACuenca;RQ.V2.sordo(IACuenca);
 // Alfonso VIII con la IA de siempre, que descansa cuando el guion lo pide
-class IASitio extends RQ.IA{constructor(...a){super(...a);this.j.mult*=RIT;this.n={...this.n,respiro:this.n.respiro/RIT,desde:this.n.desde/RIT,maxTropa:Math.round(this.n.maxTropa*.72)};}
+class IASitio extends RQ.IA{constructor(s,p,nivel){super(s,p,nivel);const[k,t]={facil:[1,.72],dificil:[.86,.58]}[nivel]||[.76,.5];this.j.mult*=RIT*k;this.n={...this.n,respiro:this.n.respiro/RIT,desde:this.n.desde/RIT,maxTropa:Math.round(this.n.maxTropa*t)};}
  paso(){if(this.s.esc.dormido)return;super.paso();}}
 IASitio.prototype.clase='IASitio';RQ.IASitio=IASitio;RQ.V2.sordo(IASitio);
 })();
